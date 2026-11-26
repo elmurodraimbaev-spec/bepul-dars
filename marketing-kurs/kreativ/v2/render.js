@@ -14,7 +14,7 @@ const C = [
     s: [`21 ta dars — strategiyadan`, B(`sotuv voronkasigacha.`)],
     o: [0.30, 0.94] },
   { n: 12, bg: '4-chuchqa.jpg',
-    h: [B(`Bepul`), `marketing kursi`], tag: 'Bepul · 21 ta dars',
+    h: [B(`Bepul`), `marketing kursi`], tag: 'Bepul',
     s: [`Tayyor shablonlar bilan,`, B(`Telegram orqali.`)],
     o: [0.435, 0.84] },
   { n: 13, bg: '3-soyabon.jpg',
@@ -54,6 +54,10 @@ h1{display:inline-block}
 .x{position:relative;font-size:.78em;color:#0d0d0d}
 .x:after{content:"";position:absolute;left:-3%;right:-3%;top:52%;height:12px;background:#E5322D;transform:rotate(-6deg);border-radius:6px}
 .tag{margin-top:${fmt === 'post' ? 26 : 34}px;background:#1638D4;color:#fff;font-weight:900;font-size:${fmt === 'post' ? 64 : 72}px;line-height:1;letter-spacing:6px;text-transform:uppercase;padding:16px 40px 18px;transform:rotate(-2deg);box-shadow:0 12px 28px rgba(22,56,212,.3)}
+.pr{display:flex;align-items:center;justify-content:center;gap:${fmt === 'post' ? 30 : 34}px;margin-top:${fmt === 'post' ? 26 : 34}px}
+.pr .tag{margin-top:0}
+.old{position:relative;font-weight:800;font-size:${fmt === 'post' ? 50 : 56}px;letter-spacing:-1.5px;color:#222;white-space:nowrap}
+.old:after{content:"";position:absolute;left:-5%;right:-5%;top:50%;height:${fmt === 'post' ? 8 : 9}px;margin-top:-4px;background:#E5322D;border-radius:5px;transform:rotate(-8deg)}
 .s{position:absolute;top:${g.sTop}px;font-weight:800;font-size:${fmt === 'post' ? 40 : 46}px;line-height:1.18;letter-spacing:-1px;
   left:0;right:0;text-align:center}
 .s span.w{background:rgba(255,255,255,.88);padding:2px 10px}
@@ -62,7 +66,7 @@ h1{display:inline-block}
 <div class="top">
   <div class="logo"><i>ER</i><span>Elmurod Raimbayev<span class="d">.</span></span></div>
   <h1>${c.h.map(l => `<div>${l}</div>`).join('')}</h1>
-  <div class="tag">${c.tag}</div>
+  <div class="pr"><span class="old">990 000 so‘m</span><div class="tag">${c.tag}</div></div>
 </div>
 <script>
 window.lay=function(){
