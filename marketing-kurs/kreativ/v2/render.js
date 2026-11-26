@@ -71,7 +71,9 @@ window.lay=function(){
   var A=document.querySelector('.top').getBoundingClientRect().bottom+${fmt === 'post' ? 18 : 30}, Bt=${fmt === 'post' ? 1235 : 1655};
   var ar=2048/1152, o=[${c.o}], w=Math.min(1080,(Bt-A)/((o[1]-o[0])*ar));
   var im=document.querySelector('.bg'); im.style.width=w+'px'; im.style.left=(1080-w)/2+'px'; im.style.top=(Bt-o[1]*w*ar)+'px';
-  if(w<1080) im.classList.add('m');
+  var top=Bt-o[1]*w*ar, f=Math.max(0,A-top-40), ms=['linear-gradient(to bottom,transparent '+f+'px,#000 '+(f+110)+'px)'];
+  if(w<1080) ms.push('linear-gradient(to right,transparent,#000 9%,#000 91%,transparent)');
+  im.style.webkitMaskImage=ms.join(','); im.style.webkitMaskComposite='source-in'; im.style.maskComposite='intersect';
 };
 </script>
 <div class="s"><span class="w">${c.s[0]}</span><br><span class="w">${c.s[1]}</span></div>
