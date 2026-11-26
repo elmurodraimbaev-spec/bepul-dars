@@ -10,9 +10,25 @@
 <meta property="og:image" content="https://elmurodraimbaev-spec.github.io/bepul-dars/marketing-kurs/kreativ/post-12.jpg">
 <script>
   /* ====== FAQAT SHU IKKI QATORNI O'ZGARTIRING ====== */
-  var TG_LINK  = "https://t.me/Raimbayevelmurodbot?start=kurs-landing"; // Bot: obuna tekshiruvi → «Marketing asoslari» mini kursi (21 dars)
-  var PIXEL_ID = "1810481153424905";                 // Meta Pixel ID (kitobcha bilan bir xil)
+  var BOT      = "Raimbayevelmurodbot";               // Bot: obuna tekshiruvi → «Marketing asoslari» mini kursi (21 dars)
+  var PIXEL_ID = "1810481153424905";                  // Meta Pixel ID
   /* ================================================ */
+
+  /* ---- Metkalar (UTM) ----
+     Reklama havolasi: ?utm_source=instagram&utm_medium=paid&utm_campaign=marketing_kurs&utm_content=m11&utm_term={{placement}}
+     utm_content (m11..m15) → sarlavha/rasm mos keladi, Pixel hodisalariga va botga (start=kurs-m11) uzatiladi.
+     Birinchi tashrif metkalari 30 kun saqlanadi (keyin to'g'ridan-to'g'ri qaytsa ham manba yo'qolmaydi). */
+  var Q = new URLSearchParams(location.search), UTM = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ var v=Q.get(k); if(v) UTM[k]=v.slice(0,100); });
+  try {
+    if (UTM.utm_content || UTM.utm_source) localStorage.setItem('mk_utm', JSON.stringify({t:Date.now(), u:UTM}));
+    else { var sv = JSON.parse(localStorage.getItem('mk_utm')||'null'); if (sv && Date.now()-sv.t < 30*864e5) UTM = sv.u; }
+  } catch(_) {}
+  var AD  = (UTM.utm_content||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20);           // m11..m15
+  var SRC = AD || (UTM.utm_source ? UTM.utm_source.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20) : 'landing');
+  var TG_LINK = "https://t.me/" + BOT + "?start=kurs-" + SRC;   // bot statistikasi: Manbalar → kurs-m11 ...
+  var EV = { content_name: 'marketing-kurs', content_category: 'kurs', ad: AD || 'none',
+             utm_source: UTM.utm_source || 'direct', utm_campaign: UTM.utm_campaign || '', utm_term: UTM.utm_term || '' };
 
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -21,7 +37,9 @@
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID);
   fbq('track', 'PageView');
+  fbq('track', 'ViewContent', EV);
 </script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1810481153424905&ev=PageView&noscript=1"/></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
@@ -40,7 +58,8 @@
   .sub{font-size:16px;line-height:1.55;font-weight:500;color:#444;margin:20px auto 0;max-width:460px}
   .sub b{color:var(--ink);font-weight:700}
   .hero{position:relative;margin:10px -20px 0}
-  .hero img{display:block;width:100%;height:clamp(170px,48vw,260px);object-fit:cover;object-position:50% 40%}
+  .hero img{display:block;width:100%;height:clamp(190px,56vw,290px);object-fit:contain}
+  h1.l{font-size:clamp(36px,10.4vw,56px);letter-spacing:-1.8px}
   .price{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:-6px;flex-wrap:wrap}
   .old{position:relative;font-weight:800;font-size:clamp(22px,6.4vw,30px);letter-spacing:-.5px;color:#222;white-space:nowrap}
   .old:after{content:"";position:absolute;left:-5%;right:-5%;top:50%;height:4px;margin-top:-2px;background:var(--red);border-radius:3px;transform:rotate(-6deg)}
@@ -77,12 +96,12 @@
 <main class="wrap">
   <div class="top">
     <div class="logo"><i>ER</i><span>Elmurod Raimbayev<b>.</b></span></div>
-    <h1>Marketing<br><span>asoslari</span></h1>
+    <h1 id="h1">Marketing<br><span>kursi</span></h1>
     <div class="tag">21 ta dars · bepul</div>
     <p class="sub">Strategiyadan sotuv voronkasigacha — marketingning asosiy bo‘limlari <b>tayyor shablonlar va real keyslar</b> bilan.</p>
   </div>
 
-  <div class="hero"><img src="kreativ/hero.jpg" width="960" height="625" alt=""></div>
+  <div class="hero"><img id="hero" src="kreativ/hero-m11.jpg" alt=""></div>
   <div class="price"><span class="old">990 000 so‘m</span><span class="new">BEPUL</span></div>
   <div class="ps">Telegram orqali, o‘zingizga qulay vaqtda</div>
 
@@ -110,6 +129,28 @@
 </main>
 <div class="sticky" id="sticky"><a class="go" href="#"><s>990 000 so‘m</s> BEPUL olish →</a></div>
 
+<script>
+  // Reklama sarlavhasiga mos sarlavha va rasm (utm_content bo'yicha)
+  var V = {
+    m11: [['Marketing','<span>kursi</span>'], 'm11'],
+    m12: [['<span>Bepul</span>','marketing kursi'], 'm12'],
+    m13: [['SMM dan','<span>marketingga</span>','o‘tish'], 'm13'],
+    m14: [['Kontent','makerlikdan','<span>SMM ga</span> o‘tish'], 'm14'],
+    m15: [['Targetingdan','<span>marketingga</span>','o‘tish'], 'm15']
+  }[AD];
+  if (V) {
+    var h = document.getElementById('h1');
+    h.innerHTML = V[0].join('<br>');
+    if (V[0].some(function(l){ return l.replace(/<[^>]+>/g,'').length > 9; })) h.className = 'l';
+    document.getElementById('hero').src = 'kreativ/hero-' + V[1] + '.jpg';
+  }
+  // Qiziqish metkalari: 50% scroll va 30 soniya sahifada
+  var s50 = false;
+  window.addEventListener('scroll', function(){
+    if (!s50 && scrollY + innerHeight > document.body.scrollHeight * 0.5) { s50 = true; try { fbq('trackCustom','Scroll50', EV); } catch(_) {} }
+  }, {passive:true});
+  setTimeout(function(){ try { fbq('trackCustom','Engaged30s', EV); } catch(_) {} }, 30000);
+</script>
 <script>
   var cta1=document.getElementById('cta1'), cta2=document.getElementById('cta2'), sticky=document.getElementById('sticky');
   if ('IntersectionObserver' in window) {
@@ -147,7 +188,8 @@
     a.href = TG_LINK;
     a.addEventListener('click', function(e){
       e.preventDefault();
-      if (!sent) { sent = true; try { fbq('track', 'Lead', {content_name: 'marketing-kurs'}); } catch(_) {} }  // bir kishi = bitta Lid
+      if (!sent) { sent = true; try { fbq('track', 'Lead', EV); } catch(_) {} }  // bir kishi = bitta Lid (sahifa ochilishiga)
+      try { fbq('trackCustom', 'TelegramClick', Object.assign({ button: a.id || 'sticky' }, EV)); } catch(_) {}
       setTimeout(openTelegram, 300);
     });
   });
