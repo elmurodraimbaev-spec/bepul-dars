@@ -8,10 +8,10 @@ const img = f => 'data:image/png;base64,' + b64(path.join(__dirname, f));
 
 // t: tepadagi kichik matn (chapda), h: katta yashil sarlavha, b: pastdagi kichik matn (o'ngda), s: haykal, sx: haykal kengligi ulushi, sy: tepadan siljish
 const C = [
-  { n: 31, k: 's1', t: 'YANGI YILDA', h: 'YANGI BILIM', b: 'MARKETINGNI 0 DAN O‘RGANING', s: 'cut1.png', f: 0.04 },
-  { n: 32, k: 's2', t: '2027-YILDA', h: 'YANGI DARAJA', b: 'MARKETINGDA KO‘TARILING', s: 'cut2.png', f: 0.0 },
-  { n: 33, k: 's3', t: 'YANA BIR YIL', h: 'MARKETING', b: 'TUSHUNARSIZ QOLADIMI?', s: 'cut3.png', f: 0.077, o: 0.66 },
-  { n: 34, k: 's4', t: 'YANGI YILNI', h: 'BILIM BILAN', b: 'BOSHLANG — 21 TA DARS', s: 'cut4.png', f: 0.061, o: 0.66 },
+  { n: 31, k: 's1', t: 'YANGI YILDA', h: 'YANGI BILIM', b: '<em>MARKETINGNI</em> 0 DAN O‘RGANING', s: 'cut1.png', f: 0.04 },
+  { n: 32, k: 's2', t: '2027-YILDA', h: 'YANGI DARAJA', b: '<em>MARKETINGDA</em> KO‘TARILING', s: 'cut2.png', f: 0.0 },
+  { n: 33, k: 's3', t: 'YANA BIR YIL', h: 'MARKETING', b: 'TUSHUNARSIZ <em>QOLADIMI?</em>', s: 'cut3.png', f: 0.077, o: 0.66 },
+  { n: 34, k: 's4', t: 'YANGI YILNI', h: 'BILIM BILAN', b: 'BOSHLANG — <em>MARKETING</em> KURSI', s: 'cut4.png', f: 0.061, o: 0.66 },
 ];
 const GREEN = '#5fd39b';
 
@@ -34,17 +34,20 @@ function page(c, fmt) {
   .logo b{color:${GREEN}}
   .t{position:absolute;left:62px;top:${hTop - (story ? 66 : 62)}px;font-family:R;font-stretch:75%;font-weight:600;font-size:${story ? 62 : 58}px;color:#eef0ec;letter-spacing:.5px;line-height:1}
   h1{position:absolute;left:0;right:0;top:${hTop}px;text-align:center;font-family:A;font-weight:400;color:${GREEN};line-height:.86;white-space:nowrap;letter-spacing:1px}
-  .b{position:absolute;right:62px;font-family:R;font-stretch:75%;font-weight:600;font-size:${story ? 56 : 50}px;color:#eef0ec;letter-spacing:.5px;line-height:1;text-align:right;z-index:3;
+  .b{position:absolute;right:62px;font-family:R;font-stretch:75%;font-weight:600;font-size:${story ? 64 : 58}px;color:#fff;letter-spacing:.5px;line-height:1;text-align:right;z-index:3;font-weight:700;background:rgba(20,22,23,.62);padding:8px 14px 6px;margin-right:-14px;
     text-shadow:0 2px 6px rgba(0,0,0,.6),0 4px 24px rgba(0,0,0,.55)}
   .st{position:absolute;left:${(W - sW) / 2}px;top:${sTop}px;width:${sW}px;z-index:2;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
-  .fade{position:absolute;left:0;right:0;bottom:0;height:${story ? 760 : 380}px;background:linear-gradient(180deg,rgba(28,30,31,0),rgba(28,30,31,.82) 55%,#1c1e1f);z-index:3}
+  .fade{position:absolute;left:0;right:0;bottom:0;height:${story ? 900 : 500}px;background:linear-gradient(180deg,rgba(28,30,31,0),rgba(28,30,31,.88) 50%,#1c1e1f);z-index:3}
+  .b em{font-style:normal;color:${GREEN}}
   .bot{position:absolute;left:62px;right:62px;bottom:${story ? 330 : 56}px;display:flex;justify-content:space-between;align-items:flex-end;z-index:4;color:#fff}
-  .bl{font-family:M;font-weight:600;font-size:${story ? 34 : 32}px;line-height:1.2}
-  .bl b{font-weight:800}
+  .bl{font-family:M;font-weight:600;font-size:${story ? 30 : 28}px;line-height:1.25;color:#d9dcd8}
+  .bl .mk{display:block;font-family:A;font-size:${story ? 92 : 84}px;line-height:.95;color:#fff;letter-spacing:1px;margin-bottom:8px}
+  .bl .mk i{font-style:normal;color:${GREEN}}
   .br{text-align:right}
-  .old{position:relative;display:inline-block;font-family:M;font-weight:700;font-size:${story ? 34 : 32}px;color:#d9dcd8}
-  .old:after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:5px;background:#ff3b3b;border-radius:3px;transform:rotate(-8deg)}
-  .new{display:inline-block;margin-top:10px;background:${GREEN};color:#0f1a14;font-family:A;font-size:${story ? 76 : 70}px;line-height:1;padding:10px 24px 8px;letter-spacing:2px}
+  .old{position:relative;display:inline-block;font-family:A;font-size:${story ? 66 : 60}px;line-height:1;color:#fff;letter-spacing:1px}
+  .old:after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:${story ? 6 : 5}px;margin-top:-1px;background:#ff3b3b;border-radius:3px;transform:rotate(-5deg);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .new{display:inline-block;margin-top:12px;background:${GREEN};color:#0f1a14;font-family:A;font-size:${story ? 150 : 136}px;line-height:1;padding:12px 30px 6px;letter-spacing:3px;
+    box-shadow:0 0 40px rgba(95,211,155,.55),0 14px 30px rgba(0,0,0,.4);transform:rotate(-2deg)}
   </style></head><body>
   <div class="grid"></div><div class="glow"></div><div class="vig"></div>
   <div class="logo">Elmurod Raimbayev<b>.</b></div>
@@ -53,8 +56,8 @@ function page(c, fmt) {
   <div class="b" id="b">${c.b}</div>
   <img class="st" src="${img(c.s)}">
   <div class="fade"></div>
-  <div class="bot"><div class="bl"><b>21 ta dars</b><br>Telegram orqali</div>
-    <div class="br"><span class="old">990 000 so‘m</span><br><span class="new">BEPUL</span></div></div>
+  <div class="bot"><div class="bl"><span class="mk"><i>MARKETING</i><br>KURSI</span>21 ta dars · Telegram orqali</div>
+    <div class="br"><span class="old">990 000 SO‘M</span><br><span class="new">BEPUL</span></div></div>
   <script>
     document.fonts.ready.then(() => {
     const h = document.getElementById('h'); let fs = 400; h.style.fontSize = fs + 'px';
