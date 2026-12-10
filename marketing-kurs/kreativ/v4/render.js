@@ -1,0 +1,89 @@
+// Marketing kurs v4 — haykal uslubi. cut1..4.png (yashil fondan kesilgan haykallar, Canva AI) shu papkada. node render.js → out/post-31..34.jpg, out/story-31..34.jpg
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const G = '/usr/share/fonts/truetype/google-fonts/ofl/';
+const b64 = f => fs.readFileSync(f).toString('base64');
+const ANTON = b64(G + 'anton/Anton-Regular.ttf'), ROBO = b64(G + 'roboto/Roboto[wdth,wght].ttf'), MONT = b64(G + 'montserrat/Montserrat[wght].ttf');
+const img = f => 'data:image/png;base64,' + b64(path.join(__dirname, f));
+
+// t: tepadagi kichik matn (chapda), h: katta yashil sarlavha, b: pastdagi kichik matn (o'ngda), s: haykal, sx: haykal kengligi ulushi, sy: tepadan siljish
+const C = [
+  { n: 31, k: 's1', t: 'YANGI YILDA', h: 'YANGI BILIM', b: 'MARKETINGNI 0 DAN O‘RGANING', s: 'cut1.png', f: 0.04 },
+  { n: 32, k: 's2', t: '2027-YILDA', h: 'YANGI DARAJA', b: 'MARKETINGDA KO‘TARILING', s: 'cut2.png', f: 0.0 },
+  { n: 33, k: 's3', t: 'YANA BIR YIL', h: 'MARKETING', b: 'TUSHUNARSIZ QOLADIMI?', s: 'cut3.png', f: 0.077, o: 0.66 },
+  { n: 34, k: 's4', t: 'YANGI YILNI', h: 'BILIM BILAN', b: 'BOSHLANG — 21 TA DARS', s: 'cut4.png', f: 0.061, o: 0.66 },
+];
+const GREEN = '#5fd39b';
+
+function page(c, fmt) {
+  const W = 1080, H = fmt === 'post' ? 1350 : 1920, story = fmt === 'story';
+  const top = story ? 230 : 60;
+  const hTop = top + (story ? 170 : 150);
+  const sW = story ? 1240 : 1000, sTop = 0;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face{font-family:A;src:url(data:font/ttf;base64,${ANTON})}
+  @font-face{font-family:R;src:url(data:font/ttf;base64,${ROBO});font-weight:100 900;font-stretch:75% 100%}
+  @font-face{font-family:M;src:url(data:font/ttf;base64,${MONT});font-weight:100 900}
+  *{box-sizing:border-box;margin:0}
+  body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#26292b}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:54px 54px;background-position:-1px -1px}
+  .glow{position:absolute;left:50%;top:${story ? 1180 : 900}px;width:${story ? 1300 : 1150}px;height:${story ? 1500 : 1150}px;transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,rgba(95,211,155,.95),rgba(95,211,155,.55) 45%,rgba(95,211,155,0) 100%);filter:blur(10px)}
+  .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.45) 100%)}
+  .logo{position:absolute;left:0;right:0;top:${top}px;text-align:center;font-family:M;font-weight:800;font-size:34px;color:#fff;letter-spacing:-.5px}
+  .logo b{color:${GREEN}}
+  .t{position:absolute;left:62px;top:${hTop - (story ? 66 : 62)}px;font-family:R;font-stretch:75%;font-weight:600;font-size:${story ? 62 : 58}px;color:#eef0ec;letter-spacing:.5px;line-height:1}
+  h1{position:absolute;left:0;right:0;top:${hTop}px;text-align:center;font-family:A;font-weight:400;color:${GREEN};line-height:.86;white-space:nowrap;letter-spacing:1px}
+  .b{position:absolute;right:62px;font-family:R;font-stretch:75%;font-weight:600;font-size:${story ? 56 : 50}px;color:#eef0ec;letter-spacing:.5px;line-height:1;text-align:right;z-index:3;
+    text-shadow:0 2px 6px rgba(0,0,0,.6),0 4px 24px rgba(0,0,0,.55)}
+  .st{position:absolute;left:${(W - sW) / 2}px;top:${sTop}px;width:${sW}px;z-index:2;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+  .fade{position:absolute;left:0;right:0;bottom:0;height:${story ? 760 : 380}px;background:linear-gradient(180deg,rgba(28,30,31,0),rgba(28,30,31,.82) 55%,#1c1e1f);z-index:3}
+  .bot{position:absolute;left:62px;right:62px;bottom:${story ? 330 : 56}px;display:flex;justify-content:space-between;align-items:flex-end;z-index:4;color:#fff}
+  .bl{font-family:M;font-weight:600;font-size:${story ? 34 : 32}px;line-height:1.2}
+  .bl b{font-weight:800}
+  .br{text-align:right}
+  .old{position:relative;display:inline-block;font-family:M;font-weight:700;font-size:${story ? 34 : 32}px;color:#d9dcd8}
+  .old:after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:5px;background:#ff3b3b;border-radius:3px;transform:rotate(-8deg)}
+  .new{display:inline-block;margin-top:10px;background:${GREEN};color:#0f1a14;font-family:A;font-size:${story ? 76 : 70}px;line-height:1;padding:10px 24px 8px;letter-spacing:2px}
+  </style></head><body>
+  <div class="grid"></div><div class="glow"></div><div class="vig"></div>
+  <div class="logo">Elmurod Raimbayev<b>.</b></div>
+  <div class="t">${c.t}</div>
+  <h1 id="h"><span id="hs">${c.h}</span></h1>
+  <div class="b" id="b">${c.b}</div>
+  <img class="st" src="${img(c.s)}">
+  <div class="fade"></div>
+  <div class="bot"><div class="bl"><b>21 ta dars</b><br>Telegram orqali</div>
+    <div class="br"><span class="old">990 000 so‘m</span><br><span class="new">BEPUL</span></div></div>
+  <script>
+    document.fonts.ready.then(() => {
+    const h = document.getElementById('h'); let fs = 400; h.style.fontSize = fs + 'px';
+    const hs = document.getElementById('hs');
+    while (hs.offsetWidth > ${W - 110} && fs > 80) { fs -= 2; h.style.fontSize = fs + 'px'; }
+    const st = document.querySelector('.st'); const imgH = ${sW} * 1408 / 1136;
+    const headY = h.offsetTop + fs * ${(c.o || 0.42) + (story ? 0.08 : 0)};
+    st.style.top = (headY - ${c.f} * imgH) + 'px';
+    const b = document.getElementById('b'); b.style.top = (h.offsetTop + fs * 0.86 + ${story ? 22 : 18}) + 'px';
+    window.__fs = fs; });
+  </script>
+  </body></html>`;
+}
+
+(async () => {
+  const only = process.argv[2] ? +process.argv[2] : null;
+  fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
+  const br = await chromium.launch();
+  for (const c of C) {
+    if (only && c.n !== only) continue;
+    for (const fmt of ['post', 'story']) {
+      const H = fmt === 'post' ? 1350 : 1920;
+      const p = await br.newPage({ viewport: { width: 1080, height: H } });
+      await p.setContent(page(c, fmt)); await p.evaluate(() => document.fonts.ready);
+      await p.waitForFunction('window.__fs');
+      await p.screenshot({ path: path.join(__dirname, 'out', `${fmt}-${c.n}.jpg`), type: 'jpeg', quality: 92 });
+      await p.close();
+    }
+    console.log('ok', c.n);
+  }
+  await br.close();
+})();
