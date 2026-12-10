@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Marketing asoslari — 21 darslik bepul mini kurs</title>
+<title>Yangi yilda yangi bilim — 21 darslik bepul marketing kursi</title>
 <meta name="description" content="Marketing asoslari mini kursi: 21 ta dars — strategiya, mijozlar tadqiqoti, raqobatchilar tahlili, sotuv voronkasi, offer. Kurs bepul.">
-<meta property="og:title" content="Marketing asoslari — 21 darslik bepul mini kurs">
+<meta property="og:title" content="Yangi yilda yangi bilim — 21 darslik bepul marketing kursi">
 <meta property="og:description" content="21 ta dars. Kurs bepul. Telegram orqali.">
-<meta property="og:image" content="https://elmurodraimbaev-spec.github.io/bepul-dars/marketing-kurs/kreativ/post-12.jpg">
+<meta property="og:image" content="https://elmurodraimbaev-spec.github.io/bepul-dars/marketing-kurs/kreativ/post-21.jpg">
 <script>
   /* ====== FAQAT SHU IKKI QATORNI O'ZGARTIRING ====== */
   var BOT      = "Raimbayevelmurodbot";               // Bot: obuna tekshiruvi → «Marketing asoslari» mini kursi (21 dars)
@@ -16,7 +16,7 @@
 
   /* ---- Metkalar (UTM) ----
      Reklama havolasi: ?utm_source=instagram&utm_medium=paid&utm_campaign=marketing_kurs&utm_content=m11&utm_term={{placement}}
-     utm_content (m11..m15) → sarlavha/rasm mos keladi, Pixel hodisalariga va botga (start=kurs-m11) uzatiladi.
+     utm_content (y1..y4, eski m11..m15) → sarlavha/rasm mos keladi, Pixel hodisalariga va botga (start=kurs-m11) uzatiladi.
      Birinchi tashrif metkalari 30 kun saqlanadi (keyin to'g'ridan-to'g'ri qaytsa ham manba yo'qolmaydi). */
   var Q = new URLSearchParams(location.search), UTM = {};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ var v=Q.get(k); if(v) UTM[k]=v.slice(0,100); });
@@ -24,7 +24,7 @@
     if (UTM.utm_content || UTM.utm_source) localStorage.setItem('mk_utm', JSON.stringify({t:Date.now(), u:UTM}));
     else { var sv = JSON.parse(localStorage.getItem('mk_utm')||'null'); if (sv && Date.now()-sv.t < 30*864e5) UTM = sv.u; }
   } catch(_) {}
-  var AD  = (UTM.utm_content||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20);           // m11..m15
+  var AD  = (UTM.utm_content||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20);           // y1..y4 (eski m11..m15)
   var SRC = AD || (UTM.utm_source ? UTM.utm_source.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20) : 'landing');
   var TG_LINK = "https://t.me/" + BOT + "?start=kurs-" + SRC;   // bot statistikasi: Manbalar → kurs-m11 ...
   var EV = { content_name: 'marketing-kurs', content_category: 'kurs', ad: AD || 'none',
@@ -42,66 +42,80 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1810481153424905&ev=PageView&noscript=1"/></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
 <style>
   *{box-sizing:border-box}
-  :root{--blue:#1638D4;--ink:#0d0d0d;--bg:#fff;--soft:#F3F4F7;--red:#E5322D}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,sans-serif}
-  .wrap{max-width:560px;margin:0 auto;padding:22px 20px 110px;position:relative;overflow:hidden}
-  .logo{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px}
-  .logo i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:3px solid var(--ink);border-radius:8px;font-style:normal;font-weight:900;font-size:13px;letter-spacing:-.5px}
+  :root{--blue:#1a3cff;--blue2:#0a1fb8;--ink:#0d0d0d;--y:#ffd400;--soft:#fbf1e8;--red:#ff2b2b}
+  html,body{margin:0;color:var(--ink);font-family:Montserrat,sans-serif;background:#fff}
+  body{background:linear-gradient(180deg,#fff 0,#fbf6f2 420px,#f8e2cf 720px,#fbf1e8 980px,#fff 1300px) no-repeat}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 20px 110px;position:relative;overflow:hidden}
+  .bar{display:flex;justify-content:space-between;align-items:center}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:13px;line-height:1.05;letter-spacing:.2px}
+  .logo i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:3.5px solid var(--ink);border-radius:9px;font-style:normal;font-weight:900;font-size:13px;letter-spacing:-.5px}
   .logo b{color:var(--blue)}
-  .top{text-align:center}
-  h1{margin:22px 0 0;font-weight:900;font-size:clamp(46px,13vw,64px);line-height:.98;letter-spacing:-2.5px}
-  h1 span{color:var(--blue)}
-  .tag{display:inline-block;margin-top:16px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;letter-spacing:2px;text-transform:uppercase;padding:9px 16px}
-  .sub{font-size:16px;line-height:1.55;font-weight:500;color:#444;margin:20px auto 0;max-width:460px}
+  .rt{text-align:right;font-weight:900;font-size:16px;line-height:1}
+  .rt span{display:block;font-weight:500;font-size:13px;letter-spacing:.4px;margin-top:2px}
+  .top{text-align:center;position:relative}
+  h1{margin:26px 0 0;font-style:italic;font-weight:900;font-size:clamp(52px,15.5vw,84px);line-height:.9;letter-spacing:-.035em;
+    background:linear-gradient(180deg,#3a6bff 0%,var(--blue) 45%,var(--blue2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em}
+  h1.l{font-size:clamp(44px,12.6vw,70px)}
+  .subh{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:14px;font-style:italic;font-weight:900;font-size:clamp(20px,6vw,28px);letter-spacing:-.5px;line-height:1.1}
+  .subh .y{background:var(--y);padding:4px 10px 5px;transform:rotate(-2.5deg)}
+  .subh .u{position:relative}
+  .subh .u:after{content:"";position:absolute;left:4%;right:-2%;bottom:-8px;height:8px;border-radius:50%;border-bottom:4px solid var(--y);transform:rotate(-1.5deg)}
+  .wm{position:absolute;left:-60px;right:-60px;top:150px;pointer-events:none;font-style:italic;font-weight:900;font-size:110px;line-height:.92;letter-spacing:-4px;
+    color:transparent;-webkit-text-stroke:1.5px rgba(26,60,255,.07);text-align:center;white-space:nowrap;z-index:0}
+  .sub{position:relative;font-size:15px;line-height:1.5;font-weight:500;color:#444;margin:18px auto 0;max-width:460px}
   .sub b{color:var(--ink);font-weight:700}
-  .hero{position:relative;margin:10px -20px 0}
-  .hero img{display:block;width:100%;height:clamp(190px,56vw,290px);object-fit:contain}
-  h1.l{font-size:clamp(36px,10.4vw,56px);letter-spacing:-1.8px}
-  .price{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:-6px;flex-wrap:wrap}
-  .old{position:relative;font-weight:800;font-size:clamp(22px,6.4vw,30px);letter-spacing:-.5px;color:#222;white-space:nowrap}
-  .old:after{content:"";position:absolute;left:-5%;right:-5%;top:50%;height:4px;margin-top:-2px;background:var(--red);border-radius:3px;transform:rotate(-6deg)}
-  .new{font-weight:900;font-size:clamp(34px,10vw,46px);color:var(--blue);letter-spacing:-1.5px;line-height:1}
-  .ps{text-align:center;font-size:13px;font-weight:600;color:#666;margin-top:8px}
-  .cta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;background:var(--blue);color:#fff;text-decoration:none;
-    font-weight:800;font-size:19px;padding:20px 22px;border-radius:4px;box-shadow:0 10px 24px rgba(22,56,212,.28);
+  .hero{position:relative;margin:0 -10px -34px;z-index:1}
+  .hero img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(255,170,70,.55)) drop-shadow(0 24px 30px rgba(110,40,0,.22))}
+  .price{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:2}
+  .old{position:relative;font-weight:800;font-size:clamp(20px,5.6vw,26px);letter-spacing:-.5px;color:#222;white-space:nowrap}
+  .old:after{content:"";position:absolute;left:-5%;right:-5%;top:52%;height:4px;margin-top:-2px;background:var(--red);border-radius:3px;transform:rotate(-7deg)}
+  .new{font-style:italic;font-weight:900;font-size:clamp(28px,8vw,38px);color:#fff;background:var(--blue);padding:4px 18px 6px;letter-spacing:.5px;line-height:1;box-shadow:0 10px 24px rgba(10,31,184,.38)}
+  .ps{text-align:center;font-size:13px;font-weight:600;color:#666;margin-top:12px}
+  .cta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;background:linear-gradient(180deg,#2d55ff,var(--blue2));color:#fff;text-decoration:none;
+    font-style:italic;font-weight:900;font-size:20px;padding:20px 22px;border-radius:14px;box-shadow:0 12px 28px rgba(10,31,184,.35);
     -webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
-  .cta:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(22,56,212,.28)}
+  .cta:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(10,31,184,.35)}
   .cta svg{width:24px;height:24px}
   .ok{text-align:center;margin-top:14px;font-size:13px;font-weight:600;color:#666}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
-  .st{background:var(--soft);padding:16px 12px;border-radius:4px}
-  .st .v{font-weight:900;font-size:clamp(28px,8vw,36px);letter-spacing:-1.5px;line-height:1}
+  .st{background:#fff;padding:16px 12px;border-radius:14px;box-shadow:0 6px 18px rgba(120,60,20,.08)}
+  .st .v{font-style:italic;font-weight:900;font-size:clamp(28px,8vw,36px);letter-spacing:-1.5px;line-height:1;color:var(--blue)}
   .st .k{font-size:12px;font-weight:600;color:#555;margin-top:6px;line-height:1.3}
-  .st.b{background:var(--blue);color:#fff}.st.b .k{color:#dfe5ff}
-  h2{margin:44px 0 0;font-weight:900;font-size:30px;letter-spacing:-1px;line-height:1.1;text-align:center}
+  .st.b{background:var(--blue)}.st.b .v{color:#fff}.st.b .k{color:#dfe5ff}
+  h2{margin:44px 0 0;font-style:italic;font-weight:900;font-size:30px;letter-spacing:-1px;line-height:1.1;text-align:center}
   h2 span{color:var(--blue)}
-  ol{list-style:none;margin:18px 0 0;padding:0;border:1px solid #e4e6eb;border-radius:4px;overflow:hidden}
-  li{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border-top:1px solid #eceef2;font-weight:600;font-size:15px;line-height:1.35}
-  li b{font-weight:900;color:var(--blue);font-size:15px;min-width:22px}
+  h2 em{font-style:italic;background:var(--y);padding:0 8px;display:inline-block;transform:rotate(-2deg)}
+  ol{list-style:none;margin:18px 0 0;padding:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(120,60,20,.08)}
+  li{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border-top:1px solid #f0ebe6;font-weight:600;font-size:15px;line-height:1.35}
+  li b{font-style:italic;font-weight:900;color:var(--blue);font-size:15px;min-width:22px}
   li.gh{background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:9px 16px;border-top:0}
-  .who{margin-top:14px;background:var(--soft);border-left:6px solid var(--blue);padding:16px 16px 16px 18px;border-radius:4px}
+  .who{margin-top:14px;background:#fff;border-left:6px solid var(--y);padding:16px 16px 16px 18px;border-radius:14px;box-shadow:0 6px 18px rgba(120,60,20,.08)}
   .who b{display:block;font-weight:800;font-size:18px;line-height:1.25}
   .who span{display:block;font-size:14px;font-weight:500;color:#555;line-height:1.45;margin-top:6px}
-  .sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-top:1px solid #e4e6eb;transform:translateY(110%);transition:transform .25s ease;z-index:5}
+  .sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-top:1px solid #eee;transform:translateY(110%);transition:transform .25s ease;z-index:5}
   .sticky.on{transform:none}
-  .sticky a{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:15px;border-radius:4px}
+  .sticky a{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#2d55ff,var(--blue2));color:#fff;text-decoration:none;font-style:italic;font-weight:900;font-size:17px;padding:15px;border-radius:12px}
   .sticky a s{color:#c9d2ff;font-weight:600;font-size:14px}
   .ft{text-align:center;margin-top:34px;font-size:12px;font-weight:600;color:#999}
 </style>
 </head>
 <body>
 <main class="wrap">
+  <div class="bar">
+    <div class="logo"><i>ER</i><span>ELMUROD<br>RAIMBAYEV<b>.</b></span></div>
+    <div class="rt">BEPUL<span>MINI KURS</span></div>
+  </div>
   <div class="top">
-    <div class="logo"><i>ER</i><span>Elmurod Raimbayev<b>.</b></span></div>
-    <h1 id="h1">Marketing<br><span>kursi</span></h1>
-    <div class="tag">21 ta dars · bepul</div>
-    <p class="sub">Strategiyadan sotuv voronkasigacha — marketingning asosiy bo‘limlari <b>tayyor shablonlar va real keyslar</b> bilan.</p>
+    <div class="wm" id="wm" aria-hidden="true"><div>YANGI YIL</div><div>YANGI YIL</div><div>YANGI YIL</div></div>
+    <h1 id="h1">YANGI YIL</h1>
+    <div class="subh" id="subh"><span class="y">yangi</span><span class="u">bilimlar bilan</span></div>
+    <p class="sub">Yangi yilda marketingni tizimli o‘rganing: strategiyadan sotuv voronkasigacha — <b>21 ta dars, tayyor shablonlar va real keyslar</b> bilan.</p>
   </div>
 
-  <div class="hero"><img id="hero" src="kreativ/hero-m11.jpg" alt=""></div>
+  <div class="hero"><img id="hero" src="kreativ/hero-y1.webp" alt=""></div>
   <div class="price"><span class="old">990 000 so‘m</span><span class="new">BEPUL</span></div>
   <div class="ps">Telegram orqali, o‘zingizga qulay vaqtda</div>
 
@@ -114,7 +128,7 @@
     <div class="st"><div class="v">4+</div><div class="k">tayyor shablon va qo‘llanma</div></div>
   </div>
 
-  <h2>Kursda <span>21 ta dars</span></h2>
+  <h2>Kursda <em>21 ta dars</em></h2>
   <ol><li class="gh">Strategiya va tadqiqot</li><li><b>01</b><span>0 dan Marketing strategiyasi tuzish</span></li><li><b>02</b><span>Kompaniyani audit qilish uchun tayyor brifing savollari</span></li><li><b>03</b><span>Mijozlar tadqiqoti</span></li><li><b>04</b><span>Mijozlar tadqiqoti uchun shablon</span></li><li><b>05</b><span>CustDevni to‘g‘ri o‘tkazish</span></li><li><b>06</b><span>JTBD bo‘yicha qo‘llanma</span></li><li><b>07</b><span>Bozorni o‘rganish</span></li><li><b>08</b><span>CJM tuzish uchun tayyor shablon</span></li><li><b>09</b><span>Raqobatchilar tahlili</span></li><li class="gh">Jalb qilish va sotuv</li><li><b>10</b><span>Bepul marketing qilishning 50 ta instrumenti</span></li><li><b>11</b><span>Kontent marketing</span></li><li><b>12</b><span>Internet sotuv voronkasi</span></li><li><b>13</b><span>Lid magnit</span></li><li><b>14</b><span>Taklif (offer) yaratish</span></li><li><b>15</b><span>Reklama samarasini oshiruvchi triggerlar</span></li><li><b>16</b><span>Blogerlar bilan ishlash</span></li><li class="gh">Mahsulot va amaliy keyslar</li><li><b>17</b><span>Product yaratish ketma-ketligi</span></li><li><b>18</b><span>PR kampaniyasi: case study</span></li><li><b>19</b><span>Xususiy maktabga o‘quvchi yig‘ish</span></li><li><b>20</b><span>Xususiy maktab marketingi bo‘yicha kitobcha</span></li><li><b>21</b><span>Marketingning o‘zgarmas qonunlari</span></li></ol>
 
   <div class="who">
@@ -132,17 +146,24 @@
 <script>
   // Reklama sarlavhasiga mos sarlavha va rasm (utm_content bo'yicha)
   var V = {
-    m11: [['Marketing','<span>kursi</span>'], 'm11'],
-    m12: [['<span>Bepul</span>','marketing kursi'], 'm12'],
-    m13: [['SMM dan','<span>marketingga</span>','o‘tish'], 'm13'],
-    m14: [['Kontent','makerlikdan','<span>SMM ga</span> o‘tish'], 'm14'],
-    m15: [['Targetingdan','<span>marketingga</span>','o‘tish'], 'm15']
+    y1: ['YANGI YIL', 'yangi', 'bilimlar bilan', 'y1'],
+    y2: ['YANGI<br>DARAJA', 'marketingda', 'ko‘tariling', 'y2'],
+    y3: ['2027', 'yilni', 'marketing bilan boshlang', 'y3'],
+    y4: ['MARKETING', 'yangi yilga', 'yangi bilim', 'y4'],
+    m11: ['MARKETING<br>KURSI', 'yangi yilga', 'yangi bilim', 'y1'],
+    m12: ['BEPUL<br>KURS', 'marketing', 'asoslari', 'y4'],
+    m13: ['SMM DAN', 'marketingga', 'o‘tish', 'y2'],
+    m14: ['KONTENTDAN', 'SMM ga', 'o‘tish', 'y2'],
+    m15: ['TARGETDAN', 'marketingga', 'o‘tish', 'y3']
   }[AD];
   if (V) {
     var h = document.getElementById('h1');
-    h.innerHTML = V[0].join('<br>');
-    if (V[0].some(function(l){ return l.replace(/<[^>]+>/g,'').length > 9; })) h.className = 'l';
-    document.getElementById('hero').src = 'kreativ/hero-' + V[1] + '.jpg';
+    h.innerHTML = V[0];
+    if (V[0].replace(/<[^>]+>/g,' ').split(' ').some(function(w){ return w.length > 7; })) h.className = 'l';
+    document.getElementById('subh').innerHTML = '<span class="y">' + V[1] + '</span><span class="u">' + V[2] + '</span>';
+    var w = V[0].replace(/<br>/g,' ');
+    document.getElementById('wm').innerHTML = '<div>'+w+'</div><div>'+w+'</div><div>'+w+'</div>';
+    document.getElementById('hero').src = 'kreativ/hero-' + V[3] + '.webp';
   }
   // Qiziqish metkalari: 50% scroll va 30 soniya sahifada
   var s50 = false;
