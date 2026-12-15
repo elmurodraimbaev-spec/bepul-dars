@@ -15,6 +15,7 @@ const C = [
   { n: 52, k: 'e2', who: ['O‘QUV MARKAZ', 'MARKETOLOGLARI'] },
   { n: 53, k: 'e3', who: ['XUSUSIY MAKTAB', 'RAHBARLARI'] },
   { n: 54, k: 'e4', who: ['XUSUSIY MAKTAB', 'MARKETOLOGLARI'] },
+  { n: 50, k: 'd0', who: ['MARKETINGNI', '0 DAN O‘RGANING'], plain: true },
 ];
 const BLUE = '#2a36d6';
 
@@ -41,7 +42,7 @@ function pageHtml(c) {
     <div class="mast"><span>MARKETING GAZETASI</span><span>№ 21 · 2026</span></div>
     <div class="r1"></div><div class="r2"></div>
     <div class="kick">MAXSUS TAKLIF</div>
-    <div class="h" id="h"><div>${c.who[0]}</div><div>${c.who[1]}</div><div>UCHUN <span class="b">BEPUL</span></div><div class="b">MARKETING KURSI</div></div>
+    <div class="h" id="h"><div>${c.who[0]}</div><div>${c.who[1]}</div>${c.plain ? '<div class="b">BEPUL MARKETING</div><div class="b">KURSI</div>' : '<div>UCHUN <span class="b">BEPUL</span></div><div class="b">MARKETING KURSI</div>'}</div>
     <div class="cols">
       <div><b>Strategiya</b>Brifdan boshlab bir sahifalik marketing strategiyasigacha.</div>
       <div><b>Mijoz va bozor</b>CustDev, JTBD, TAM-SAM-SOM va raqobatchilar tahlili.</div>
