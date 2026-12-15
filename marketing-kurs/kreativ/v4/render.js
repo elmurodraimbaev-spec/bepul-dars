@@ -1,4 +1,4 @@
-// Marketing kurs v4 — haykal uslubi. cut1..4.png (yashil fondan kesilgan haykallar, Canva AI) shu papkada. node render.js → out/post-31..34.jpg, out/story-31..34.jpg
+// Marketing kurs v4 — haykal uslubi. cut1..4.png (yashil fondan kesilgan haykallar, Canva AI) shu papkada. node render.js → out/post-NN.jpg, out/story-NN.jpg (C ro'yxatidagi variantlar)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const G = '/usr/share/fonts/truetype/google-fonts/ofl/';
@@ -8,10 +8,10 @@ const img = f => 'data:image/png;base64,' + b64(path.join(__dirname, f));
 
 // t: tepadagi kichik matn (chapda), h: katta yashil sarlavha, b: pastdagi kichik matn (o'ngda), s: haykal, sx: haykal kengligi ulushi, sy: tepadan siljish
 const C = [
-  { n: 31, k: 's1', t: 'YANGI YILDA', h: 'YANGI BILIM', b: '<em>MARKETINGNI</em> 0 DAN O‘RGANING', s: 'cut1.png', f: 0.04 },
-  { n: 32, k: 's2', t: '2027-YILDA', h: 'YANGI DARAJA', b: '<em>MARKETINGDA</em> KO‘TARILING', s: 'cut2.png', f: 0.0 },
-  { n: 33, k: 's3', t: 'YANA BIR YIL', h: 'MARKETING', b: 'TUSHUNARSIZ <em>QOLADIMI?</em>', s: 'cut3.png', f: 0.077, o: 0.66 },
-  { n: 34, k: 's4', t: 'YANGI YILNI', h: 'BILIM BILAN', b: 'BOSHLANG — <em>MARKETING</em> KURSI', s: 'cut4.png', f: 0.061, o: 0.66 },
+  { n: 41, k: 'e1', t: 'O‘QUV MARKAZ', h: 'RAHBARLARI', b: 'UCHUN <em>BEPUL MARKETING</em> KURSI', s: 'cut3.png', f: 0.077, o: 0.8 },
+  { n: 42, k: 'e2', t: 'O‘QUV MARKAZ', h: 'MARKETOLOGLARI', b: 'UCHUN <em>BEPUL MARKETING</em> KURSI', s: 'cut4.png', f: 0.061, o: 0.66 },
+  { n: 43, k: 'e3', t: 'XUSUSIY MAKTAB', h: 'RAHBARLARI', b: 'UCHUN <em>BEPUL MARKETING</em> KURSI', s: 'cut1.png', f: 0.04, o: 0.72 },
+  { n: 44, k: 'e4', t: 'XUSUSIY MAKTAB', h: 'MARKETOLOGLARI', b: 'UCHUN <em>BEPUL MARKETING</em> KURSI', s: 'cut2.png', f: 0.0 },
 ];
 const GREEN = '#5fd39b';
 
@@ -44,9 +44,9 @@ function page(c, fmt) {
   .bl .mk{display:block;font-family:A;font-size:${story ? 92 : 84}px;line-height:.95;color:#fff;letter-spacing:1px;margin-bottom:8px}
   .bl .mk i{font-style:normal;color:${GREEN}}
   .br{text-align:right}
-  .old{position:relative;display:inline-block;font-family:A;font-size:${story ? 66 : 60}px;line-height:1;color:#fff;letter-spacing:1px}
+  .old{position:relative;display:inline-block;font-family:A;font-size:${story ? 72 : 66}px;line-height:1;color:#fff;letter-spacing:1px}
   .old:after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:${story ? 6 : 5}px;margin-top:-1px;background:#ff3b3b;border-radius:3px;transform:rotate(-5deg);box-shadow:0 2px 8px rgba(0,0,0,.4)}
-  .new{display:inline-block;margin-top:12px;background:${GREEN};color:#0f1a14;font-family:A;font-size:${story ? 150 : 136}px;line-height:1;padding:12px 30px 6px;letter-spacing:3px;
+  .new{display:inline-block;margin-top:12px;background:${GREEN};color:#0f1a14;font-family:A;font-size:${story ? 200 : 180}px;line-height:1;padding:14px 34px 6px;letter-spacing:3px;
     box-shadow:0 0 40px rgba(95,211,155,.55),0 14px 30px rgba(0,0,0,.4);transform:rotate(-2deg)}
   </style></head><body>
   <div class="grid"></div><div class="glow"></div><div class="vig"></div>
