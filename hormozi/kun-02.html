@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Kun 2: narx testi va simulyatori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a5a5a5);--line:light-dark(#d9d9d9,#2e2e2e);--red:#e4002b;--ok:light-dark(#0a7a3d,#4cd38a);--card:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:10px solid var(--ink);padding:28px 0 18px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-stretch:112%;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-stretch:112%;font-weight:800;margin:0 0 6px}
+.lead{color:var(--mut);max-width:62ch;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+nav a{color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:8px 14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--ink);color:var(--bg)}
+section{border-top:3px solid var(--ink);padding:28px 0 36px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:700;margin:14px 0 4px}
+.row{display:flex;gap:12px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--red);height:44px}
+input[type=number]{width:110px;font:inherit;font-size:16px;padding:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.big{font-size:clamp(56px,10vw,110px);font-weight:800;font-stretch:112%;line-height:1;color:var(--red)}
+.k{color:var(--mut);font-size:14px}
+.bars{margin-top:18px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0}
+.bar i{display:block;height:26px;background:var(--ink)}
+.bar.n i{background:var(--red)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+.note{background:var(--card);padding:14px 16px;margin-top:16px;border-left:4px solid var(--red)}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{font-size:18px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:start;padding:10px 14px;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button:focus-visible,nav a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opts button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.ex{margin-top:10px;color:var(--mut);display:none}
+.q.done .ex{display:block}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;padding:10px 16px;min-height:44px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.ladder{display:grid;gap:10px;margin-top:16px}
+.step{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;background:var(--card)}
+.step strong{font-size:26px;font-stretch:112%;font-variant-numeric:tabular-nums}
+.step.t{background:var(--red);color:#fff}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;color:var(--mut);font-size:14px}
+a{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+body[data-v] nav,body[data-v] .lead{display:none}header.w{padding-top:14px}body[data-v] header{padding:8px 20px}body[data-v] h1{font-size:22px;margin:0}
+body[data-v] section{display:none}body[data-v] section.on{display:block;padding-top:22px}
+</style>
+</head>
+<body>
+<header class="w">
+<a class="back" href="./">← Menyu</a>
+<h1>Kun 2. Narxni ko'tarish</h1>
+<p class="lead">Ikki simulyator va 8 savollik test. Raqamlarni o'zgartiring va foydangizga nima bo'lishini ko'ring, keyin bilimingizni tekshiring.</p>
+<nav><a href="#simulyator">Foyda simulyatori</a><a href="#ankor">Ankor quruvchi</a><a href="#test">Test</a></nav>
+</header>
+
+<section id="simulyator" class="w">
+<div class="grid">
+<div>
+<h2>Narxni ko'tarsam, foyda nima bo'ladi?</h2>
+<p class="k">Mijozga xizmat ko'rsatish xarajati o'zgarmaydi deb olinadi. Qo'shimcha narx to'liq foydaga tushadi, Hormozining videodagi hisobi ham shunday.</p>
+<label for="m">Hozirgi sof marja, %</label>
+<div class="row"><input type="range" id="m" min="5" max="80" value="20"><input type="number" id="mn" min="5" max="80" value="20"></div>
+<label for="p">Narx ko'tarilishi, %</label>
+<div class="row"><input type="range" id="p" min="0" max="200" value="20"><input type="number" id="pn" min="0" max="200" value="20"></div>
+<label for="c">Ketadigan mijozlar, %</label>
+<div class="row"><input type="range" id="c" min="0" max="80" value="0"><input type="number" id="cn" min="0" max="80" value="0"></div>
+<label for="n">Mijozlar soni va hozirgi narx</label>
+<div class="row"><input type="number" id="n" value="100" min="1"><input type="number" id="pr" value="100" min="1"><span class="k">mijoz × narx</span></div>
+</div>
+<div>
+<div class="k">Foyda o'zgarishi</div>
+<div class="big" id="x">2.0×</div>
+<div class="bars">
+<div class="bar"><span>Foyda: hozir</span><i id="b1"></i><b id="v1"></b></div>
+<div class="bar n"><span>Foyda: keyin</span><i id="b2"></i><b id="v2"></b></div>
+<div class="bar"><span>Daromad: hozir</span><i id="b3"></i><b id="v3"></b></div>
+<div class="bar n"><span>Daromad: keyin</span><i id="b4"></i><b id="v4"></b></div>
+</div>
+<div class="note" id="be"></div>
+</div>
+</div>
+</section>
+
+<section id="ankor" class="w">
+<div class="grid">
+<div>
+<h2>Ankor quruvchi</h2>
+<p class="k">2-videodagi usul: tanish "uy bazasi" raqami, undan baland ankor va oldindan to'lov chegirmasi, ya'ni siz aslida ko'zlagan narx.</p>
+<label for="hb">Uy bazasi (hozirgi narx), $</label>
+<input type="number" id="hb" value="2000" min="1">
+<label for="tg">Ko'zlangan yangi narx, $</label>
+<input type="number" id="tg" value="3000" min="1">
+<label for="an">Ankor (to'liq narx), $</label>
+<input type="number" id="an" value="4000" min="1">
+</div>
+<div>
+<div class="ladder" id="lad"></div>
+<div class="note" id="an-note"></div>
+</div>
+</div>
+</section>
+
+<section id="test" class="w">
+<div class="score"><h2>Test: 8 savol</h2><span class="k" id="sc">0 / 8</span><button class="btn" id="rs" type="button">Qaytadan</button></div>
+<div id="qs"></div>
+</section>
+
+<script>
+{
+const wa=window.Telegram&&Telegram.WebApp;
+if(wa&&wa.initData){wa.ready();wa.expand();document.documentElement.dataset.theme=wa.colorScheme;
+ wa.onEvent('themeChanged',()=>document.documentElement.dataset.theme=wa.colorScheme);
+ wa.BackButton.show();wa.BackButton.onClick(()=>location.href='./');}
+const v=new URLSearchParams(location.search).get('v'),el=v&&/^[a-z]+$/.test(v)&&document.querySelector('section#'+v);
+if(el){document.body.dataset.v=v;el.classList.add('on')}
+}
+</script>
+<footer class="w">Manbalar: Alex Hormozi, "How To Raise Your Prices" (Gy-RmpRif-I) va "How I RAISE PRICES without losing sales" (GO6VCcLlnLs). Simulyator soddalashtirilgan model: soliq, doimiy xarajat va ketishlarning foydaga ta'siridagi farqlar hisobga olinmagan.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const f=v=>Math.round(v).toLocaleString('uz-UZ').replace(/,/g,' ');
+const pair=(a,b)=>{$(a).addEventListener('input',()=>{$(b).value=$(a).value;calc()});$(b).addEventListener('input',()=>{$(a).value=$(b).value;calc()})};
+function calc(){
+ const m=+$('m').value/100,p=+$('p').value/100,c=+$('c').value/100,n=+$('n').value||0,pr=+$('pr').value||0;
+ const p0=n*pr*m,cost=pr*(1-m),p1=n*(1-c)*(pr*(1+p)-cost),r0=n*pr,r1=n*(1-c)*pr*(1+p);
+ const x=p0>0?p1/p0:0;$('x').textContent=x.toFixed(1)+'×';
+ const mx=Math.max(p0,p1,r0,r1,1);
+ [[p0,'1'],[p1,'2'],[r0,'3'],[r1,'4']].forEach(([v,k])=>{$('b'+k).style.width=Math.max(0,v/mx*100)+'%';$('v'+k).textContent='$'+f(v)});
+ const be=p/(m+p);
+ $('be').textContent=p>0?`Zararsizlik nuqtasi: mijozlarning ${Math.round(be*100)}% gacha qismi ketsa ham foyda hozirgidan kam bo'lmaydi. Hormozining sport zalidagi holati: narx 3 baravar oshgan, uchdan bir mijoz ketgan, daromad 2 baravar oshgan.`:'Narx ko\'tarilishini kiriting.';
+}
+['m','p','c'].forEach(k=>pair(k,k+'n'));['n','pr'].forEach(k=>$(k).addEventListener('input',calc));calc();
+
+function lad(){
+ const hb=+$('hb').value||0,tg=+$('tg').value||0,an=+$('an').value||0,rest=an-hb,dis=an-tg;
+ const s=[['Ankor',an,'To\'liq narx, bo\'lib to\'lansa'],['Bugun',hb,'Uy bazasi: sotuvchi va mijozga tanish raqam'],['30 kunda',rest,'Qolgan qismi'],['Yoki bugun',tg,'Oldindan to\'lov: haqiqiy maqsad']];
+ $('lad').innerHTML=s.map(([a,v,t],i)=>`<div class="step${i==3?' t':''}"><strong>$${f(v)}</strong><span><b>${a}.</b> ${t}</span></div>`).join('');
+ const ok=an>tg&&tg>hb,gap=an>0?dis/an:0;
+ $('an-note').textContent=!ok?'Tartib shunday bo\'lishi kerak: uy bazasi < maqsad < ankor.':`Mijoz bugun to'lasa, $${f(dis)} (${Math.round(gap*100)}%) "tejaydi". Hormozining qoidasi: bugun to'lash bilan bo'lib to'lash orasidagi farq kichik bo'lsin, shunda chegirma real, ankor esa ishonchli ko'rinadi.`+(gap>.3?' Farq 30% dan katta: ankor sun\'iy ko\'rinishi mumkin.':'');
+}
+['hb','tg','an'].forEach(k=>$(k).addEventListener('input',lad));lad();
+
+const Q=[
+['Sof marja 20%. Narxni 20% ko\'tarsangiz va hech kim ketmasa, foyda qanday o\'zgaradi?',['20% oshadi','40% oshadi','2 baravar oshadi','4 baravar oshadi'],2,'Har mijozdan foyda $20 dan $40 ga chiqadi, chunki qo\'shimcha $20 to\'liq foydaga tushadi.'],
+['Marja 20%. Narxni 2 baravar oshirsangiz, foyda taxminan necha baravar oshadi?',['2','3','6','10'],2,'Foyda $20 dan $120 ga chiqadi: (20+100)/20 = 6. Videoda ham shu raqam aytiladi.'],
+['Hormozi sport zalida narxni 3 baravar oshirganda nima bo\'lgan?',['Hech kim ketmagan','Uchdan bir mijoz ketgan, daromad 2 baravar oshgan','Yarim mijoz ketgan, daromad o\'zgarmagan','Narxni qaytarishga majbur bo\'lgan'],1,'2/3 mijoz × 3 baravar narx = 2 baravar daromad. Foyda yanada ko\'proq oshgan, chunki kamroq mijozga xizmat ko\'rsatildi.'],
+['Narx ko\'tarish xatining "hozir nima qilyapmiz" qismi nima uchun kerak?',['Mijozni qo\'rqitish uchun','Mavjud qiymatni qayta sotish uchun: mijozlar xizmatning ko\'p qismini unutgan','Raqobatchilarni tanqid qilish uchun','Chegirma taklif qilish uchun'],1,'Ko\'p mijoz xizmatning faqat bir qismidan foydalanadi. Bu qism unga to\'layotgan pulining ortidagi xarajat va mehnatni ko\'rsatadi.'],
+['Yiliga $5 000 narxni qanday ko\'rsatish tavsiya etiladi?',['Faqat yillik summa','Kuniga ~$15 yoki haftasiga ~$100','Narxni umuman yozmaslik','Raqobatchi narxi bilan solishtirish'],1,'Kichik birlik og\'riqni kamaytiradi. Sug\'urta kompaniyalari ham narxni kunlik ko\'rsatadi.'],
+['Xatdagi P.S. ning vazifasi nima?',['Hammaga 10% chegirma berish','Narx jiddiy ta\'sir qiladiganlarni bog\'lanishga taklif qilish','Yangi mahsulotni reklama qilish','Izoh yozishni so\'rash'],1,'P.S. chindan qiynalganlar uchun eshik ochadi va boshqalarga vaziyatni to\'g\'ri baholash imkonini beradi. Bu ommaviy chegirma emas.'],
+['Ankoring misoli: uy bazasi $2 000, ankor $4 000, oldindan to\'lov $3 000. Qaysi raqam haqiqiy maqsad?',['$2 000','$3 000','$4 000','$6 000'],1,'Oldindan to\'lov chegirmasi siz aslida ko\'zlagan narx. Ankor uni chegirma qilib ko\'rsatadi.'],
+['"Quvurni tozalash" (clear the pipe) nimani anglatadi?',['Eski mijozlarni o\'chirish','Narx ko\'tarilishini oldindan e\'lon qilib, shoshilinchlik yaratish','Sotuv jamoasini almashtirish','Reklamani to\'xtatish'],1,'"Keyingi oydan narx oshadi" degan e\'lon bitimlarni tezlashtiradi va o\'tish davrida pul oqimini ta\'minlaydi.']
+];
+let st={};try{st=JSON.parse(localStorage.getItem('kun2q')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('kun2q',JSON.stringify(st))}catch(e){}}
+function draw(){
+ $('qs').innerHTML=Q.map(([q,o,a,e],i)=>{const s=st[i];return `<div class="q${s!=null?' done':''}"><h3>${i+1}. ${q}</h3><div class="opts">${o.map((t,j)=>`<button type="button" data-q="${i}" data-o="${j}" ${s!=null?'disabled':''} class="${s!=null?(j==a?'ok':(j==s?'no':'')):''}">${t}</button>`).join('')}</div><div class="ex">${s==a?'✓ To\'g\'ri. ':'✗ To\'g\'ri javob: '+o[a]+'. '}${e}</div></div>`}).join('');
+ const r=Object.entries(st).filter(([i,v])=>Q[i][2]==v).length,d=Object.keys(st).length;
+ $('sc').textContent=`${r} / ${Q.length} to'g'ri`+(d==Q.length?(r>=7?' · a\'lo':r>=5?' · yaxshi, xatolarni qayta ko\'ring':' · konspektni qayta o\'qing'):'');
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;st[b.dataset.q]=+b.dataset.o;save();draw()});
+$('rs').addEventListener('click',()=>{st={};save();draw()});
+draw();
+}
+</script>
+</body>
+</html>

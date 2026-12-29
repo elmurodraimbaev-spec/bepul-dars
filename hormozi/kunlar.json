@@ -1,0 +1,7 @@
+[
+  {"kun": 2, "mavzu": "Narxni ko'tarish", "sahifa": "kun-02.html", "bolimlar": [
+    {"v": "simulyator", "belgi": "💰", "nom": "Foyda simulyatori", "izoh": "Narx oshsa, foyda qancha o'zgaradi?"},
+    {"v": "ankor", "belgi": "⚓", "nom": "Ankor quruvchi", "izoh": "Narx taklifini bosqichma-bosqich yig'ing"},
+    {"v": "test", "belgi": "🧠", "nom": "Test: 8 savol", "izoh": "Har javobga izoh bilan"}
+  ]}
+]
