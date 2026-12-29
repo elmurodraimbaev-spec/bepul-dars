@@ -1,5 +1,25 @@
 [
-  {"kun": 2, "mavzu": "Narxni ko'tarish", "sahifa": "kun-02.html", "bolimlar": [
+  {"kun": 2, "mavzu": "Narxni ko'tarish", "sahifa": "kun-02.html",
+   "videolar": [
+     {"nom": "How To Raise Your Prices", "vaqt": "8:22", "url": "https://www.youtube.com/watch?v=Gy-RmpRif-I", "matn": "https://rosetta.to/u/alexhormozi/how-to-raise-your-prices-plus-the-letter-i-actually-sent-to-customers"},
+     {"nom": "How I RAISE PRICES without losing sales", "vaqt": "7:15", "url": "https://www.youtube.com/watch?v=GO6VCcLlnLs", "matn": "https://rosetta.to/u/alexhormozi/how-i-raise-prices-without-losing-sales-using-this-psychological-trick"}
+   ],
+   "goyalar": [
+     "Narx eng kuchli richag: 20% sof marjada narxni 20% ko'tarish foydani ikki baravar oshiradi.",
+     "Sport zali misoli: narx 3 baravar oshgan, uchdan bir mijoz ketgan, daromad 2 baravar oshgan.",
+     "Xat 4 qismdan iborat: nega yozyapsiz, hozir nima qilyapsiz, kelajakda nima qo'shiladi, qadriyatlar va'dasi. Oxirida P.S.",
+     "Narxni kichik birlikda ko'rsating: yiliga $5 000 emas, kuniga taxminan $15.",
+     "E'lon qilgandan keyin orqaga qaytmang.",
+     "Ankor: avval yuqoriroq narxni ko'rsating, keyin oldindan to'lov uchun chegirma bering."
+   ],
+   "vazifa": [
+     "Nega 20% marjada narxni 20% ko'tarish foydani ikki baravar oshiradi? Hisob-kitobni o'zingiz ko'rsating.",
+     "Hormozining narx ko'tarish xati qaysi qismlardan iborat va har bir qism mijoz psixologiyasida qaysi vazifani bajaradi?",
+     "Patrick Campbell mavjud mijozlarni eski narxda qoldirishni tavsiya qiladi, Hormozi esa hammaga ko'taradi. Qaysi biznes modelida qaysi yondashuv xavfsizroq?",
+     "Ankoring qachon ishonchni oshiradi va qachon manipulyatsiya sifatida qabul qilinib, brendga zarar yetkazadi?",
+     "O'z biznesingiz uchun narx ko'tarish rejasini yozing: marja va foyda, xatning 4 qismi va P.S., qancha mijoz ketishiga tayyorsiz, yangi mijozlar uchun ankor."
+   ],
+   "bolimlar": [
     {"v": "simulyator", "belgi": "💰", "nom": "Foyda simulyatori", "izoh": "Narx oshsa, foyda qancha o'zgaradi?"},
     {"v": "ankor", "belgi": "⚓", "nom": "Ankor quruvchi", "izoh": "Narx taklifini bosqichma-bosqich yig'ing"},
     {"v": "test", "belgi": "🧠", "nom": "Test: 8 savol", "izoh": "Har javobga izoh bilan"}

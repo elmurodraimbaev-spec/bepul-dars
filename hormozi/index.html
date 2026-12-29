@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Hormozi kursi: simulyator va testlar</title>
+<title>Hormozi kursi</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a5a5a5);--card:light-dark(#f4f4f4,#1b1b1b);--red:#e4002b}
@@ -19,26 +19,56 @@ h2{font-size:18px;margin:26px 0 10px}h2 b{color:var(--red)}
 .c:active{opacity:.7}.c:focus-visible{outline:3px solid var(--red)}
 .e{font-size:32px;width:42px;text-align:center;flex:none}
 .c strong{display:block;font-size:17px}.c small{color:var(--mut);font-size:14px}
+h1{font-size:26px}
+.b{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}.b p{margin:0 0 8px}.b p:last-child{margin:0}
+ol,ul{margin:0;padding-left:20px}li{margin:6px 0}a{color:var(--red)}
+textarea{width:100%;font:inherit;font-size:16px;min-height:96px;padding:10px;border:1px solid var(--mut);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+button,select{font:inherit;font-weight:700;min-height:48px;border-radius:14px;padding:10px 16px}
+button{width:100%;border:0;background:var(--red);color:#fff}button:disabled{opacity:.45}
+select{width:100%;border:1px solid var(--mut);background:var(--bg);color:var(--ink);margin-bottom:12px}
+.n{color:var(--mut);font-size:14px}.big{font-size:44px;font-weight:800;color:var(--red);line-height:1.1}
+.r{display:flex;justify-content:space-between;gap:12px}
 </style>
 </head>
 <body>
-<main>
-<h1>Hormozi kursi</h1>
-<p class="lead">Simulyator yoki testni tanlang.</p>
-<div id="l">Yuklanmoqda…</div>
-</main>
+<main id="m">Yuklanmoqda…</main>
 <script>
 {
-const wa=window.Telegram&&Telegram.WebApp;
-if(wa&&wa.initData){wa.ready();wa.expand();document.documentElement.dataset.theme=wa.colorScheme;wa.BackButton.hide()}
-const l=document.getElementById('l'),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-fetch('kunlar.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(ks=>{
- l.textContent='';
- ks.sort((a,b)=>b.kun-a.kun).forEach(k=>{
-  const h=mk('h2');h.append(mk('b','','Kun '+k.kun),'. '+k.mavzu);l.append(h);
-  k.bolimlar.forEach(b=>{const a=mk('a','c'),d=mk('div');a.href=k.sahifa+'?v='+b.v;d.append(mk('strong','',b.nom),mk('small','',b.izoh));a.append(mk('span','e',b.belgi),d);l.append(a)});
- });
-}).catch(()=>{l.textContent="Ro'yxat ochilmadi. Internetni tekshirib, qayta oching."});
+const wa=window.Telegram&&Telegram.WebApp,inTg=!!wa&&wa.platform!=='unknown',P=new URLSearchParams(location.search);
+if(inTg){wa.ready();wa.expand();const t=()=>document.documentElement.dataset.theme=wa.colorScheme;t();wa.onEvent('themeChanged',t);wa.BackButton.hide()}
+// Shaklni botga yuborish faqat pastki menyudan ochilganda ishlaydi (Telegram qoidasi)
+const canSend=inTg&&!wa.initData;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('hz_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('hz_'+k,JSON.stringify(v))}catch(e){}}};
+if(P.get('s')!=null)LS.set('s',P.get('s'));
+const H={};String(LS.get('s','')||'').split('_').forEach(x=>{const m=/^(\d+)\.(\d+)\.(\d+)\.(x|k|\d+)$/.exec(x);if(m)H[m[1]]={t:+m[2],j:+m[3],v:m[4]}});
+const M=document.getElementById('m'),mk=(t,c,...x)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...x);return e};
+const link=(u,t)=>{const a=mk('a','',t);a.href=u;a.addEventListener('click',e=>{if(inTg&&/^https/.test(u)){e.preventDefault();wa.openLink(u)}});return a};
+const head=(t,l)=>M.append(mk('h1','',t),mk('p','lead',l));
+const day=k=>mk('h2','',mk('b','','Kun '+k.kun),'. '+k.mavzu);
+const card=(href,e,t,s)=>{const a=mk('a','c',mk('span','e',e),mk('div','',mk('strong','',t),mk('small','',s)));a.href=href;return a};
+const bytes=s=>new TextEncoder().encode(s).length;
+const need=()=>M.append(mk('div','b',"Yuborish uchun bu sahifani botdagi pastki menyudan oching: «📤 Vazifa yuborish» yoki «❓ Savol berish» tugmasi."));
+const vst=(k)=>{const h=H[k],sent=Object.keys(LS.get('sent'+k,{})).length;if(h&&/^\d+$/.test(h.v))return '✅ Qabul qilindi: '+h.v+' ball';if((h&&h.v==='k')||sent)return '⏳ Yuborildi, tekshirilmoqda';return '▫️ Hali yuborilmagan'};
+const V={
+ sim(ks){head('📈 Simulyatorlar','Birini tanlang.');ks.forEach(k=>{const b=k.bolimlar.filter(b=>b.v!=='test');if(b.length)M.append(day(k),...b.map(b=>card(k.sahifa+'?v='+b.v,b.belgi,b.nom,b.izoh)))})},
+ test(ks){head('📝 Test','Mashq uchun qayta ishlang. Ball Telegram xabaridagi testga beriladi.');ks.forEach(k=>k.bolimlar.filter(b=>b.v==='test').forEach(b=>M.append(day(k),card(k.sahifa+'?v=test',b.belgi,b.nom,H[k.kun]?`Botdagi natija: ${H[k.kun].t} / ${H[k.kun].j}`:b.izoh))))},
+ materiallar(ks){head('📚 Materiallar','Videolar, matnlar va asosiy fikrlar.');ks.forEach(k=>{M.append(day(k));(k.videolar||[]).forEach(v=>M.append(mk('div','b',mk('p','',mk('strong','',v.nom),' · '+v.vaqt),mk('p','',link(v.url,"▶️ Videoni ko'rish")),...(v.matn?[mk('p','',link(v.matn,'📄 Inglizcha matni'))]:[]))));if(k.goyalar)M.append(mk('div','b',mk('p','',mk('strong','','Asosiy fikrlar')),mk('ul','',...k.goyalar.map(g=>mk('li','',g)))))})},
+ vazifalarim(ks){head('📋 Vazifalarim','Holat vazifa tekshirilgandan keyin yangilanadi.');ks.filter(k=>k.vazifa).forEach(k=>{const a=card('?b=vazifa&kun='+k.kun,'📋','Kun '+k.kun+'. '+k.mavzu,vst(k.kun));M.append(a)})},
+ ball(ks){let n=0;const rows=ks.map(k=>{const h=H[k.kun]||{t:0,j:0,v:'x'},v=/^\d+$/.test(h.v)?+h.v:0;n+=h.t+v;return mk('div','b',mk('p','',mk('strong','','Kun '+k.kun+'. '+k.mavzu)),mk('div','r',mk('span','','📝 Test'),mk('span','',h.t+' ball')),mk('div','r',mk('span','','📤 Vazifa'),mk('span','',v?v+' ball':vst(k.kun))))});head('🏆 Ballarim','');M.append(mk('div','big',n+' ball'),mk('p','n',"Vaqtida qabul qilingan vazifa: 10, kechikkan: 5, testdagi har to'g'ri javob: 1."),...rows)},
+ savol(){head('❓ Savol berish',"Dars yoki marketing bo'yicha savolingizni yozing.");const t=mk('textarea'),b=mk('button','','Yuborish');t.value=LS.get('savol','');t.setAttribute('aria-label','Savol');const n=mk('p','n'),u=()=>{LS.set('savol',t.value);const l=bytes(t.value);b.disabled=!canSend||!t.value.trim()||l>3900;n.textContent=l>3900?'Matn juda uzun, qisqartiring.':'Javob botga ertalab yoki kechqurun keladi.'};t.addEventListener('input',u);u();M.append(t,n,b);if(!canSend)need();b.addEventListener('click',()=>{const m=t.value.trim();LS.set('savol','');wa.sendData(JSON.stringify({t:'savol',m}))})},
+ vazifa(ks){
+  ks=ks.filter(k=>k.vazifa);const k=ks.find(k=>k.kun==P.get('kun'))||ks[0];head('📤 Vazifa yuborish',"Hammasini birdan yozish shart emas: tayyorini yuboring, qolgani saqlanib turadi.");
+  if(ks.length>1){const s=mk('select');s.setAttribute('aria-label','Kun');ks.forEach(x=>{const o=mk('option','','Kun '+x.kun+'. '+x.mavzu);o.value=x.kun;o.selected=x===k;s.append(o)});s.addEventListener('change',()=>{const q=new URLSearchParams(location.search);q.set('kun',s.value);location.search=q});M.append(s)}else M.append(day(k));
+  const dr=LS.get('draft'+k.kun,{}),sent=LS.get('sent'+k.kun,{}),b=mk('button','','Yuborish'),n=mk('p','n');
+  const pick=()=>{const j={};let over=false;k.vazifa.forEach((_,i)=>{const v=(dr[i+1]||'').trim();if(!v)return;const c={...j,[i+1]:v};if(bytes(JSON.stringify({t:'vazifa',kun:k.kun,j:c}))>4000)over=true;else j[i+1]=v});return{j,over}};
+  const u=()=>{const{j,over}=pick(),c=Object.keys(j);b.disabled=!canSend||!c.length;n.textContent=c.length?`Yuboriladi: ${c.join(', ')}-savol.`+(over?" Qolgani sig'madi: keyingi safar yuboring yoki qisqartiring.":''):(over?"Javob juda uzun: qisqartiring yoki botga oddiy xabar qilib yozing.":'Kamida bitta javob yozing.')};
+  k.vazifa.forEach((q,i)=>{const t=mk('textarea');t.setAttribute('aria-label',(i+1)+'-savol javobi');t.value=dr[i+1]||'';if(sent[i+1])t.placeholder='✓ Yuborilgan. Yangi javob yozsangiz, qayta yuboriladi.';t.addEventListener('input',()=>{dr[i+1]=t.value;LS.set('draft'+k.kun,dr);u()});M.append(mk('div','b',mk('p','',mk('strong','',(i+1)+'. '),q),t))});
+  u();M.append(n,b);if(!canSend)need();
+  b.addEventListener('click',()=>{const{j}=pick();Object.keys(j).forEach(i=>{sent[i]=1;delete dr[i]});LS.set('sent'+k.kun,sent);LS.set('draft'+k.kun,dr);wa.sendData(JSON.stringify({t:'vazifa',kun:k.kun,j}))})},
+ bosh(){head('Hormozi kursi',"Bo'limni tanlang.");M.append(card('?b=sim','📈','Simulyatorlar',"Raqamlarni o'zgartirib ko'ring"),card('?b=test','📝','Test','Har javobga izoh bilan'),card('?b=materiallar','📚','Materiallar','Video va asosiy fikrlar'),card('?b=vazifalarim','📋','Vazifalarim','Nima yuborilgan'),card('?b=ball','🏆','Ballarim','Test va vazifa ballari'))}
+};
+const b=P.get('b'),f=Object.hasOwn(V,b||'')?b:'bosh';
+fetch('kunlar.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(ks=>{M.textContent='';ks.sort((a,b)=>b.kun-a.kun);if(f!=='bosh'){const a=mk('a','n','← Menyu');a.href='./';M.append(mk('p','',a))}V[f](ks)}).catch(e=>{console.error(e);M.textContent="Sahifa ochilmadi. Internetni tekshirib, qayta oching."});
 }
 </script>
 </body>

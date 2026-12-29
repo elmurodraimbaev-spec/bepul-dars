@@ -123,7 +123,7 @@ body[data-v] section{display:none}body[data-v] section.on{display:block;padding-
 <script>
 {
 const wa=window.Telegram&&Telegram.WebApp;
-if(wa&&wa.initData){wa.ready();wa.expand();document.documentElement.dataset.theme=wa.colorScheme;
+if(wa&&wa.platform!=='unknown'){wa.ready();wa.expand();document.documentElement.dataset.theme=wa.colorScheme;
  wa.onEvent('themeChanged',()=>document.documentElement.dataset.theme=wa.colorScheme);
  wa.BackButton.show();wa.BackButton.onClick(()=>location.href='./');}
 const v=new URLSearchParams(location.search).get('v'),el=v&&/^[a-z]+$/.test(v)&&document.querySelector('section#'+v);
