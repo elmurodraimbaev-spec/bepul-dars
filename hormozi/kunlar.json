@@ -1,27 +1,105 @@
 [
-  {"kun": 2, "mavzu": "Narxni ko'tarish", "sahifa": "kun-02.html",
-   "videolar": [
-     {"nom": "How To Raise Your Prices", "vaqt": "8:22", "url": "https://www.youtube.com/watch?v=Gy-RmpRif-I", "matn": "https://rosetta.to/u/alexhormozi/how-to-raise-your-prices-plus-the-letter-i-actually-sent-to-customers"},
-     {"nom": "How I RAISE PRICES without losing sales", "vaqt": "7:15", "url": "https://www.youtube.com/watch?v=GO6VCcLlnLs", "matn": "https://rosetta.to/u/alexhormozi/how-i-raise-prices-without-losing-sales-using-this-psychological-trick"}
-   ],
-   "goyalar": [
-     "Narx eng kuchli richag: 20% sof marjada narxni 20% ko'tarish foydani ikki baravar oshiradi.",
-     "Sport zali misoli: narx 3 baravar oshgan, uchdan bir mijoz ketgan, daromad 2 baravar oshgan.",
-     "Xat 4 qismdan iborat: nega yozyapsiz, hozir nima qilyapsiz, kelajakda nima qo'shiladi, qadriyatlar va'dasi. Oxirida P.S.",
-     "Narxni kichik birlikda ko'rsating: yiliga $5 000 emas, kuniga taxminan $15.",
-     "E'lon qilgandan keyin orqaga qaytmang.",
-     "Ankor: avval yuqoriroq narxni ko'rsating, keyin oldindan to'lov uchun chegirma bering."
-   ],
-   "vazifa": [
-     "Nega 20% marjada narxni 20% ko'tarish foydani ikki baravar oshiradi? Hisob-kitobni o'zingiz ko'rsating.",
-     "Hormozining narx ko'tarish xati qaysi qismlardan iborat va har bir qism mijoz psixologiyasida qaysi vazifani bajaradi?",
-     "Patrick Campbell mavjud mijozlarni eski narxda qoldirishni tavsiya qiladi, Hormozi esa hammaga ko'taradi. Qaysi biznes modelida qaysi yondashuv xavfsizroq?",
-     "Ankoring qachon ishonchni oshiradi va qachon manipulyatsiya sifatida qabul qilinib, brendga zarar yetkazadi?",
-     "O'z biznesingiz uchun narx ko'tarish rejasini yozing: marja va foyda, xatning 4 qismi va P.S., qancha mijoz ketishiga tayyorsiz, yangi mijozlar uchun ankor."
-   ],
-   "bolimlar": [
-    {"v": "simulyator", "belgi": "💰", "nom": "Foyda simulyatori", "izoh": "Narx oshsa, foyda qancha o'zgaradi?"},
-    {"v": "ankor", "belgi": "⚓", "nom": "Ankor quruvchi", "izoh": "Narx taklifini bosqichma-bosqich yig'ing"},
-    {"v": "test", "belgi": "🧠", "nom": "Test: 8 savol", "izoh": "Har javobga izoh bilan"}
-  ]}
+ {
+  "kun": 1,
+  "mavzu": "Qiymat tenglamasi",
+  "sahifa": "kun-01.html",
+  "videolar": [
+   {
+    "nom": "How To Craft A $100M Offer In 6 Minutes",
+    "vaqt": "9:14",
+    "url": "https://www.youtube.com/watch?v=9htyfIZ9iPk",
+    "matn": "https://sozai.app/transcript/craft-100m-offer-6-minutes/"
+   },
+   {
+    "nom": "$100M Offers Audiobook Part 3 (qo'shimcha)",
+    "vaqt": "audio, taxminan 29 daqiqa",
+    "tur": "audio",
+    "url": "https://globalplayer.com/podcasts/episodes/7DroGYm"
+   }
+  ],
+  "goyalar": [
+   "Formula: qiymat = (orzu qilingan natija × erishish ehtimoli) ÷ (vaqt kechikishi × kuch va qurbonlik).",
+   "Orzu qilingan natija odam taklifingiz toifasiga umuman qiziqadimi, shuni hal qiladi. $5 lik PDF va $50 000 lik liposaksiya bitta muammoni yechadi, lekin qiymati boshqa.",
+   "Erishish ehtimoli: 10 000 ta operatsiya qilgan jarrohga ko'proq to'lashadi. Buning teskarisi risk, uni kafolat kamaytiradi.",
+   "Vaqt kechikishi: murabbiy bilan natija 12–18 oyda kelishi mumkin, liposaksiyada esa uyg'onganda ko'rinadi.",
+   "Kuch yoqmagan ishni boshlash, qurbonlik yoqqan narsadan voz kechish. Hormozi ularni bir tanganing ikki tomoni deydi.",
+   "Mijozning xariddan oldingi va keyingi har bir mayda qadamini yozing, har to'siqqa yechim yasab, taklifga qo'shing.",
+   "Chegirma o'rniga bonus: mijoz \"yo'q\" desa, to'sig'ini toping va shuni yechadigan bonusni qo'shing."
+  ],
+  "vazifa": [
+   "Tenglamadagi to'rt elementning har birini o'z so'zlaringiz bilan tushuntiring. Nega ikkitasi tepada, ikkitasi pastda turadi?",
+   "Hormozi kuch va qurbonlikni bir tanganing ikki tomoni deydi. Ularning farqi nima? O'z mijozingizdan bittadan misol keltiring.",
+   "Byron Sharp o'sishni taklifdan ko'ra brendning esda qolishi va oson topilishi bilan bog'laydi, Rory Sutherland esa qiymat idrokda yaratiladi deydi. Qiymat tenglamasi qaysi bozorlarda kuchli ishlaydi, qayerda ularning mantig'i ustun?",
+   "Clayton Christensen (Jobs-to-be-Done) bo'yicha mijoz ma'lum vaziyatdagi \"ish\" uchun xarid qiladi. Bu \"orzu qilingan natija\" bilan qayerda mos keladi va qayerda mijozning haqiqiy motivi e'tibordan chetda qolishi mumkin?",
+   "Asosiy taklifingizga to'rt element bo'yicha 1 dan 10 gacha baho bering va har biri uchun bitta aniq o'zgarish yozing. Qaysi biri eng arzon va tez joriy qilinadi?"
+  ],
+  "bolimlar": [
+   {
+    "v": "simulyator",
+    "belgi": "⚖️",
+    "nom": "Qiymat simulyatori",
+    "izoh": "Taklifingizning zaif joyini toping"
+   },
+   {
+    "v": "test",
+    "belgi": "🧠",
+    "nom": "Test: 8 savol",
+    "izoh": "Har javobga izoh bilan"
+   }
+  ]
+ },
+ {
+  "kun": 2,
+  "mavzu": "Narxni ko'tarish",
+  "sahifa": "kun-02.html",
+  "videolar": [
+   {
+    "nom": "How To Raise Your Prices",
+    "vaqt": "8:22",
+    "url": "https://www.youtube.com/watch?v=Gy-RmpRif-I",
+    "matn": "https://rosetta.to/u/alexhormozi/how-to-raise-your-prices-plus-the-letter-i-actually-sent-to-customers"
+   },
+   {
+    "nom": "How I RAISE PRICES without losing sales",
+    "vaqt": "7:15",
+    "url": "https://www.youtube.com/watch?v=GO6VCcLlnLs",
+    "matn": "https://rosetta.to/u/alexhormozi/how-i-raise-prices-without-losing-sales-using-this-psychological-trick"
+   }
+  ],
+  "goyalar": [
+   "Narx eng kuchli richag: 20% sof marjada narxni 20% ko'tarish foydani ikki baravar oshiradi.",
+   "Sport zali misoli: narx 3 baravar oshgan, uchdan bir mijoz ketgan, daromad 2 baravar oshgan.",
+   "Xat 4 qismdan iborat: nega yozyapsiz, hozir nima qilyapsiz, kelajakda nima qo'shiladi, qadriyatlar va'dasi. Oxirida P.S.",
+   "Narxni kichik birlikda ko'rsating: yiliga $5 000 emas, kuniga taxminan $15.",
+   "E'lon qilgandan keyin orqaga qaytmang.",
+   "Ankor: avval yuqoriroq narxni ko'rsating, keyin oldindan to'lov uchun chegirma bering."
+  ],
+  "vazifa": [
+   "Nega 20% marjada narxni 20% ko'tarish foydani ikki baravar oshiradi? Hisob-kitobni o'zingiz ko'rsating.",
+   "Hormozining narx ko'tarish xati qaysi qismlardan iborat va har bir qism mijoz psixologiyasida qaysi vazifani bajaradi?",
+   "Patrick Campbell mavjud mijozlarni eski narxda qoldirishni tavsiya qiladi, Hormozi esa hammaga ko'taradi. Qaysi biznes modelida qaysi yondashuv xavfsizroq?",
+   "Ankoring qachon ishonchni oshiradi va qachon manipulyatsiya sifatida qabul qilinib, brendga zarar yetkazadi?",
+   "O'z biznesingiz uchun narx ko'tarish rejasini yozing: marja va foyda, xatning 4 qismi va P.S., qancha mijoz ketishiga tayyorsiz, yangi mijozlar uchun ankor."
+  ],
+  "bolimlar": [
+   {
+    "v": "simulyator",
+    "belgi": "💰",
+    "nom": "Foyda simulyatori",
+    "izoh": "Narx oshsa, foyda qancha o'zgaradi?"
+   },
+   {
+    "v": "ankor",
+    "belgi": "⚓",
+    "nom": "Ankor quruvchi",
+    "izoh": "Narx taklifini bosqichma-bosqich yig'ing"
+   },
+   {
+    "v": "test",
+    "belgi": "🧠",
+    "nom": "Test: 8 savol",
+    "izoh": "Har javobga izoh bilan"
+   }
+  ]
+ }
 ]
