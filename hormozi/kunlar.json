@@ -101,5 +101,48 @@
     "izoh": "Har javobga izoh bilan"
    }
   ]
+ },
+ {
+  "kun": 3,
+  "mavzu": "Kafolat va bonuslar",
+  "sahifa": "kun-03.html",
+  "videolar": [
+   {
+    "nom": "This ONE Equation Will Make You RICH",
+    "vaqt": "22:54",
+    "url": "https://www.youtube.com/watch?v=5MHQr-Z17Hc",
+    "matn": "https://rosetta.to/u/alexhormozi/this-one-equation-will-make-you-rich"
+   }
+  ],
+  "goyalar": [
+   "Asosiy raqibingiz boshqa kompaniya emas, mijozning harakatsizligi, shubhasi va riski. Kafolat riskni xaridordan sotuvchiga o'tkazadi.",
+   "To'rt tur bor. Shartsiz: istalgan sababga ko'ra pul qaytadi, eng kuchlisi. Shartli: mijoz kelishilgan ishlarni bajarsa. Anti-kafolat: kafolat yo'qligini ochiq aytib, sababini tushuntirasiz. Yashirin (natijaga bog'liq): daromad yoki foydadan ulush olasiz.",
+   "Qaytarish his-tuyg'u emas, hisob masalasi. Kafolat 20 ta qo'shimcha sotuv keltirib, qaytarishni 1% dan 5% ga oshirsa ham, sof hisobda taxminan 15 ta sotuv qo'shiladi.",
+   "Shartlarni eng yaxshi mijozlaringizdan oling: ular bajargan umumiy qadamlarning eng kamini tanlang. Shart ko'paygan sari kafolat kuchsizlanadi.",
+   "Kafolatlarni ustma-ust qo'ying: 30 kunlik shartsiz va 90 kunlik shartli. Birinchisi xaridni sinab ko'rishga o'xshatadi, ikkinchisi natijaga ishontiradi.",
+   "Aniq yozing. \"Natija kafolatlanadi\" emas, balki qaysi natija, qaysi muddatda va bo'lmasa nima qilishingizni ayting.",
+   "Kuchaytirgichlar: tanqislik sonni cheklaydi, shoshilinchlik vaqtni cheklaydi, bonus hozir qaror qilishga undaydi. Bu videoda ular faqat nomlanadi, ta'rifi 1-kundagi videodan."
+  ],
+  "vazifa": [
+   "To'rt xil kafolatning farqini tushuntiring. Har biri qaysi turdagi biznesga mos?",
+   "Nega shart qancha ko'p bo'lsa, kafolat shuncha kuchsizlanadi? Shartlarni qanday tanlash kerak?",
+   "Iqtisodiyotdagi signal nazariyasiga (Michael Spence) ko'ra kafolat sifat belgisi bo'lib ishlaydi, chunki yomon sotuvchiga u qimmatga tushadi. Bozorda hamma kafolat bersa nima bo'ladi? Hormozining \"bera olsangiz, bering\" maslahati qayerda kuchini yo'qotadi?",
+   "Les Binet va Peter Field qisqa muddatli sotuv turtkilari uzoq muddatli brend o'sishini almashtira olmaydi deydi. Doimiy tanqislik va shoshilinchlik brendga qachon zarar qiladi? Chegarani qayerda qo'yasiz?",
+   "Asosiy taklifingiz uchun kafolat yozing: turi, aniq natija va muddat, 2–3 ta shart, natija bo'lmasa nima qilasiz. Keyin hisoblang: qaytarish necha foizga chiqsa ham bu sizga foydali? Yoniga bitta rost tanqislik yoki muddat qo'shing. Buni o'z biznesingizga qanday qo'llaysiz?"
+  ],
+  "bolimlar": [
+   {
+    "v": "simulyator",
+    "belgi": "🛡️",
+    "nom": "Kafolat hisobi",
+    "izoh": "Kafolat foydani oshiradimi?"
+   },
+   {
+    "v": "test",
+    "belgi": "🧠",
+    "nom": "Test: 8 savol",
+    "izoh": "Har javobga izoh bilan"
+   }
+  ]
  }
 ]

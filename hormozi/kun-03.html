@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Kun 3: kafolatlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a5a5a5);--line:light-dark(#d9d9d9,#2e2e2e);--red:#e4002b;--ok:light-dark(#0a7a3d,#4cd38a);--card:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:10px solid var(--ink);padding:28px 0 18px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-stretch:112%;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-stretch:112%;font-weight:800;margin:0 0 6px}
+.lead{color:var(--mut);max-width:62ch;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+nav a{color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:8px 14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--ink);color:var(--bg)}
+section{border-top:3px solid var(--ink);padding:28px 0 36px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:700;margin:14px 0 4px}
+.row{display:flex;gap:12px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--red);height:44px}
+input[type=number]{width:110px;font:inherit;font-size:16px;padding:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.big{font-size:clamp(56px,10vw,110px);font-weight:800;font-stretch:112%;line-height:1;color:var(--red)}
+.k{color:var(--mut);font-size:14px}
+.bars{margin-top:18px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0}
+.bar i{display:block;height:26px;background:var(--ink)}
+.bar.n i{background:var(--red)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+.note{background:var(--card);padding:14px 16px;margin-top:16px;border-left:4px solid var(--red)}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{font-size:18px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:start;padding:10px 14px;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button:focus-visible,nav a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opts button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.ex{margin-top:10px;color:var(--mut);display:none}
+.q.done .ex{display:block}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;padding:10px 16px;min-height:44px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.ladder{display:grid;gap:10px;margin-top:16px}
+.step{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;background:var(--card)}
+.step strong{font-size:26px;font-stretch:112%;font-variant-numeric:tabular-nums}
+.step.t{background:var(--red);color:#fff}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;color:var(--mut);font-size:14px}
+a{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+body[data-v] nav,body[data-v] .lead{display:none}header.w{padding-top:14px}body[data-v] header{padding:8px 20px}body[data-v] h1{font-size:22px;margin:0}
+body[data-v] section{display:none}body[data-v] section.on{display:block;padding-top:22px}
+</style>
+</head>
+<body>
+<header class="w">
+<a class="back" href="./">← Menyu</a>
+<h1>Kun 3. Kafolat va bonuslar</h1>
+<p class="lead">Kafolat bersangiz, foyda nima bo'lishini hisoblang, keyin bilimingizni tekshiring.</p>
+<nav><a href="#simulyator">Kafolat hisobi</a><a href="#test">Test</a></nav>
+</header>
+
+<section id="simulyator" class="w">
+<div class="grid">
+<div>
+<h2>Kafolat bersam, foydam oshadimi?</h2>
+<p class="k">Boshlang'ich raqamlar videodagi misoldan: sotuv 20% oshadi, qaytarish 1% dan 5% ga chiqadi. O'zingiznikini kiriting.</p>
+<label for="q">Kafolat bilan sotuv o'sishi, %</label>
+<div class="row"><input type="range" id="q" min="0" max="100" value="20"><input type="number" id="qn" aria-label="Kafolat bilan sotuv o'sishi, %" min="0" max="100" value="20"></div>
+<label for="a">Qaytarish: hozir, %</label>
+<div class="row"><input type="range" id="a" min="0" max="50" value="1"><input type="number" id="an" aria-label="Qaytarish: hozir, %" min="0" max="50" value="1"></div>
+<label for="z">Qaytarish: kafolat bilan, %</label>
+<div class="row"><input type="range" id="z" min="0" max="80" value="5"><input type="number" id="zn" aria-label="Qaytarish: kafolat bilan, %" min="0" max="80" value="5"></div>
+<label for="c">Xizmat xarajati, narxdan %</label>
+<div class="row"><input type="range" id="c" min="0" max="90" value="30"><input type="number" id="cn" aria-label="Xizmat xarajati, narxdan %" min="0" max="90" value="30"></div>
+<label for="n">Sotuvlar soni va narx</label>
+<div class="row"><input type="number" id="n" value="100" min="1"><input type="number" id="pr" aria-label="Narx" value="100" min="1"><span class="k">sotuv × narx</span></div>
+</div>
+<div>
+<div class="k">Foyda o'zgarishi</div>
+<div class="big" id="x"></div>
+<div class="bars">
+<div class="bar"><span>Sof sotuv: hozir</span><i id="b1"></i><b id="r1"></b></div>
+<div class="bar n"><span>Sof sotuv: keyin</span><i id="b2"></i><b id="r2"></b></div>
+<div class="bar"><span>Foyda: hozir</span><i id="b3"></i><b id="r3"></b></div>
+<div class="bar n"><span>Foyda: keyin</span><i id="b4"></i><b id="r4"></b></div>
+</div>
+<div class="note" id="be"></div>
+</div>
+</div>
+</section>
+
+<section id="test" class="w">
+<div class="score"><h2>Test: 8 savol</h2><span class="k" id="sc">0 / 8</span><button class="btn" id="rs" type="button">Qaytadan</button></div>
+<div id="qs"></div>
+</section>
+
+<script>
+{
+const wa=window.Telegram&&Telegram.WebApp;
+if(wa&&wa.platform!=='unknown'){wa.ready();wa.expand();document.documentElement.dataset.theme=wa.colorScheme;
+ wa.onEvent('themeChanged',()=>document.documentElement.dataset.theme=wa.colorScheme);
+ wa.BackButton.show();wa.BackButton.onClick(()=>location.href='./');}
+const v=new URLSearchParams(location.search).get('v'),el=v&&/^[a-z]+$/.test(v)&&document.querySelector('section#'+v);
+if(el){document.body.dataset.v=v;el.classList.add('on')}
+}
+</script>
+<footer class="w">Manba: Alex Hormozi, "This ONE Equation Will Make You RICH" (5MHQr-Z17Hc). Xizmat xarajati hisobga qo'shilgan, videoda yo'q: pul qaytsa ham, xizmatga ketgan xarajat qaytmaydi deb olinadi. Reklama va doimiy xarajat hisobga olinmagan.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const f=v=>Math.round(v).toLocaleString('uz-UZ').replace(/,/g,' ');
+const pair=(a,b)=>{$(a).addEventListener('input',()=>{$(b).value=$(a).value;calc()});$(b).addEventListener('input',()=>{$(a).value=$(b).value;calc()})};
+function calc(){
+ const g=k=>+$(k).value/100,n=+$('n').value||0,pr=+$('pr').value||0,m=n*(1+g('q')),c=g('c');
+ const s0=n*(1-g('a')),s1=m*(1-g('z')),p0=s0*pr-n*pr*c,p1=s1*pr-m*pr*c;
+ $('x').textContent=p0>0?(p1/p0).toFixed(2)+'×':'—';
+ const w=(v,mx)=>Math.max(0,v/Math.max(mx,1e-9)*100)+'%';
+ $('b1').style.width=w(s0,Math.max(s0,s1));$('b2').style.width=w(s1,Math.max(s0,s1));$('b3').style.width=w(p0,Math.max(p0,p1));$('b4').style.width=w(p1,Math.max(p0,p1));
+ $('r1').textContent=f(s0);$('r2').textContent=f(s1);$('r3').textContent='$'+f(p0);$('r4').textContent='$'+f(p1);
+ const be=m*pr>0?1-c-p0/(m*pr):0;
+ $('be').textContent=p0<=0?'Hozirgi holatda foyda yo\'q: avval narx yoki xarajatni ko\'rib chiqing.':be<=0?'Bu o\'sishda kafolat foydani oshirmaydi, hatto hech kim pulini qaytarmasa ham.':`Chegara: qaytarish ${(be*100).toFixed(1)}% dan oshmasa, foyda hozirgidan kam bo'lmaydi.`+(p1>=p0?' Hozirgi bahoda kafolat foydali.':' Hozirgi bahoda kafolat zarar keltiradi: shartli turini yoki kamroq xarajatni ko\'ring.');
+}
+['q','a','z','c'].forEach(k=>pair(k,k+'n'));['n','pr'].forEach(k=>$(k).addEventListener('input',calc));calc();
+
+const Q=[
+["Hormozi bo'yicha sotuvdagi asosiy raqibingiz kim?", ["Eng arzon raqobatchi", "Bozor yetakchisi", "Mijozning harakatsizligi, shubhasi va riski", "Reklama narxi"], 2, "Mijoz ko'pincha siz bilan boshqa kompaniya orasida emas, siz bilan hech narsa qilmaslik orasida tanlaydi."],
+["Hormozi qaysi kafolatni eng kuchli deb ataydi?", ["Shartsiz kafolat", "Shartli kafolat", "Anti-kafolat", "Yashirin kafolat"], 0, "Shartsiz kafolatda pul istalgan sababga ko'ra qaytadi, ya'ni risk to'liq sotuvchida bo'ladi."],
+["Kafolat 20 ta qo'shimcha sotuv keltirdi, qaytarish 1% dan 5% ga oshdi. Videodagi hisobda natija qanday?", ["Sotuv kamayadi", "Hech narsa o'zgarmaydi", "20 ta sof sotuv qo'shiladi", "Taxminan 15 ta sof sotuv qo'shiladi"], 3, "Masalan, 100 ta sotuvda: avval 99 ta sof, keyin 120 tadan 6 tasi qaytib, 114 ta qoladi. Farq 15 ta."],
+["Shartli kafolat uchun shartlarni qayerdan olish kerak?", ["Raqobatchi shartnomasidan", "Eng yaxshi mijozlar bajargan umumiy qadamlardan", "Yurist tayyorlagan uzun ro'yxatdan", "Eng yomon mijozlarning xatolaridan"], 1, "Natijaga olib kelgan umumiy qadamlarning eng kamini tanlaysiz. Shart shu bilan birga mijozni to'g'ri ishga undaydi."],
+["Shartlar soni ko'paysa, kafolatga nima bo'ladi?", ["Kuchayadi", "O'zgarmaydi", "Kuchsizlanadi", "Shartsizga aylanadi"], 2, "Har qo'shimcha shart riskning bir qismini mijozga qaytaradi, shuning uchun taklif kamroq ishontiradi."],
+["Anti-kafolat nima?", ["Pulning yarmini qaytarish", "Kafolatni mayda harf bilan yashirish", "Raqobatchi kafolatini tanqid qilish", "Kafolat yo'qligini ochiq aytib, sababini tushuntirish"], 3, "Masalan, mahsulotdagi ma'lumotni bir marta bilgach, qaytarib bo'lmaydi yoki ishning ko'pini mijozning o'zi qiladi."],
+["30 kunlik shartsiz va 90 kunlik shartli kafolatni birga berish nimaga xizmat qiladi?", ["Narxni pasaytirishga", "Xaridni sinab ko'rishga o'xshatib, natijaga ham ishontirishga", "Qaytarishni butunlay yo'qotishga", "Shartnomani qisqartirishga"], 1, "Birinchisi boshlash riskini, ikkinchisi natija riskini oladi. Hormozi qaytarish ham ko'payishi mumkinligini aytadi."],
+["Qaysi kafolat matni Hormozi maslahatiga eng mos?", ["12 haftada beldan 15 sm ketmasa, pulingiz qaytadi", "Natija kafolatlanadi", "Sifatimizga ishoning", "Mamnun bo'lasiz, va'da beramiz"], 0, "Aniq natija, aniq muddat va natija bo'lmasa nima bo'lishi yozilgan. Umumiy va'da ishonch bermaydi."]
+];
+let st={};try{st=JSON.parse(localStorage.getItem('kun3q')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('kun3q',JSON.stringify(st))}catch(e){}}
+function draw(){
+ $('qs').innerHTML=Q.map(([q,o,a,e],i)=>{const s=st[i];return `<div class="q${s!=null?' done':''}"><h3>${i+1}. ${q}</h3><div class="opts">${o.map((t,j)=>`<button type="button" data-q="${i}" data-o="${j}" ${s!=null?'disabled':''} class="${s!=null?(j==a?'ok':(j==s?'no':'')):''}">${t}</button>`).join('')}</div><div class="ex">${s==a?'✓ To\'g\'ri. ':'✗ To\'g\'ri javob: '+o[a]+'. '}${e}</div></div>`}).join('');
+ const r=Object.entries(st).filter(([i,v])=>Q[i][2]==v).length,d=Object.keys(st).length;
+ $('sc').textContent=`${r} / ${Q.length} to'g'ri`+(d==Q.length?(r>=7?' · a\'lo':r>=5?' · yaxshi, xatolarni qayta ko\'ring':' · konspektni qayta o\'qing'):'');
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;st[b.dataset.q]=+b.dataset.o;save();draw()});
+$('rs').addEventListener('click',()=>{st={};save();draw()});
+draw();
+}
+</script>
+</body>
+</html>
