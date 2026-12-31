@@ -6,7 +6,7 @@
   "videolar": [
    {
     "nom": "How To Craft A $100M Offer In 6 Minutes",
-    "vaqt": "9:14",
+    "vaqt": "5:52",
     "url": "https://www.youtube.com/watch?v=9htyfIZ9iPk",
     "matn": "https://sozai.app/transcript/craft-100m-offer-6-minutes/"
    },
@@ -136,6 +136,48 @@
     "belgi": "🛡️",
     "nom": "Kafolat hisobi",
     "izoh": "Kafolat foydani oshiradimi?"
+   },
+   {
+    "v": "test",
+    "belgi": "🧠",
+    "nom": "Test: 8 savol",
+    "izoh": "Har javobga izoh bilan"
+   }
+  ]
+ },
+ {
+  "kun": 4,
+  "mavzu": "Taklifga nom berish",
+  "sahifa": "kun-04.html",
+  "videolar": [
+   {
+    "nom": "How To Make Ad Headlines That Get Clicks",
+    "vaqt": "12:14",
+    "url": "https://www.youtube.com/watch?v=kGfzLjPNsBU"
+   }
+  ],
+  "goyalar": [
+   "Nom uch qismdan yig'iladi: muddat, natija, kuchli so'z. Misol: \"28 kunlik + ingichka bel + chellenj\".",
+   "Muddat mijozga qancha vaqt ajratishini va natija taxminan qachon kelishini darhol aytadi.",
+   "Natijani jonli va o'lchanadigan qilib ayting: \"ozish\" emas, \"kamar ikki teshikka qisqaradi\". Undan kuchlisi maqom: \"do'stlar orasidagi ozg'ini\". Ko'pchilik xatoni aynan shu qismda qiladi.",
+   "Kuchli so'z nomni yakunlab, xizmatni alohida mahsulotga aylantiradi: chellenj, reja, intensiv, akselerator, transformatsiya.",
+   "Matnning birinchi qatorlarida kimga mosligini va kimga mos emasligini ayting. Kimga mos emasligi ham xuddi shunday kuchli, chunki u tanlab ishlashingizni ko'rsatadi. Mezonni eng foydali va uzoq qoladigan mijozlaringizdan oling.",
+   "Bitta va'da hamma joyda bir xil bo'lsin: nom, matn boshi va sahifa. Rasm yoki video esa nomga aynan mos bo'lishi shart emas.",
+   "Kitobidagi keyingi versiyasi MAGIC: Magnet (sabab), Avatar (kim uchun), Goal (natija), Interval (muddat), Container (idish so'z). Odatda 3–5 tasi ishlatiladi."
+  ],
+  "vazifa": [
+   "Nomning uch qismi mijozning qaysi savollariga javob beradi? Bittasi tushib qolsa, nima yo'qoladi?",
+   "Nega \"kimga mos emas\" degan qator ba'zan \"kimga mos\" degandan kuchli ishlaydi? Bu bosishlar soni va sifatiga qanday ta'sir qiladi?",
+   "Eugene Schwartz (Breakthrough Advertising) bozor \"yetilgani\" sari to'g'ridan-to'g'ri va'da kuchini yo'qotadi va yangi mexanizm kerak bo'ladi deydi. Sizning bozoringizda \"muddat + natija + kuchli so'z\" hali ishlaydimi yoki hamma shunday yozadimi? Unda nimani o'zgartirasiz?",
+   "David Placek (Lexicon) kuchli brend nomi mahsulotni tasvirlamasligi, balki ajralib turishi kerak deydi. Hormozi esa aniq tasvirlaydi. Qaysi nom taklifga, qaysi biri brendga mos? Ikkisini birga qanday ishlatasiz?",
+   "Asosiy taklifingizga 5 ta nom yozing: ikkitasi 3 qismli formula, uchtasi MAGIC bo'yicha. Bittasini tanlab, reklamaning birinchi 2 qatorini (kimga mos, kimga mos emas) va sahifa sarlavhasini yozing. Qaysi ikkitasini qanday sinab solishtirasiz? Buni o'z biznesingizga qanday qo'llaysiz?"
+  ],
+  "bolimlar": [
+   {
+    "v": "simulyator",
+    "belgi": "🏷️",
+    "nom": "Nom yasagich",
+    "izoh": "Taklifingizga nom yig'ing"
    },
    {
     "v": "test",
