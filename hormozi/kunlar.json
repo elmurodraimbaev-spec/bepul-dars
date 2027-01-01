@@ -186,5 +186,47 @@
     "izoh": "Har javobga izoh bilan"
    }
   ]
+ },
+ {
+  "kun": 5,
+  "mavzu": "Lead yig'ish yo'llari",
+  "sahifa": "kun-05.html",
+  "videolar": [
+   {
+    "nom": "13 Years of Marketing Advice in 85 Mins",
+    "vaqt": "1:25:24, keraklisi 6:30 va 37:31 dan",
+    "url": "https://www.youtube.com/watch?v=reisEL_D7xc",
+    "matn": "https://rosetta.to/u/alexhormozi/13-years-of-marketing-advice-in-85-mins"
+   }
+  ],
+  "goyalar": [
+   "Ikki savol to'rt yo'lni beradi: bittalab yoki ko'pchilikka, tanishlarga yoki notanishlarga. Tanishga bittalab: iliq murojaat. Tanishlarga ommaviy: kontent. Notanishga bittalab: sovuq murojaat. Notanishlarga ommaviy: pullik reklama.",
+   "Kuningiz shu to'rttadan biriga ketmayotgan bo'lsa, marketing qilmayapsiz. Hormozi kichik biznesga kuniga taxminan 4 soat ajratishni aytadi. Konferensiyada kim kunning ilk 4 soatini shunga sarflaydi deb so'raganda, hech kim qo'l ko'tarmagan.",
+   "Hajm omadni yengadi. Oldindagilar odatda 2–3 baravar emas, o'nlab baravar ko'p qiladi. Misol: bir rahbar oyiga 15 ta reklama yasagan, Hormozi esa o'sish davrida haftasiga 35 ta.",
+   "\"Bozor to'ldi\" degan xulosaga shoshilmang. Oyiga $40 ming sarflayotgan agentlik Facebook tugadi deb o'ylagan, o'xshash agentliklar esa birga taxminan $4 mln sarflayotgan edi.",
+   "Tartib: avval ko'proq, keyin yaxshiroq, oxirida yangi. Bitta sotuvchiga ikkinchisi qo'shilsa, sotuv taxminan 2 baravar o'sadi. O'nta sotuvchiga o'n birinchisi faqat 10% beradi, shunda 20–25% beradigan yaxshilash foydaliroq.",
+   "Yangi kanal hozirgisi umuman ishlamasa yoki chindan to'lsa ochiladi. Ko'pchilik vaqtining 80% ini yangiga sarflaydi, aslida taxminan 90% i ishlayotgan narsani ko'paytirish va yaxshilashga ketishi kerak."
+  ],
+  "vazifa": [
+   "To'rt yo'lni ikki savol orqali tushuntiring va har biriga o'z sohangizdan bittadan misol keltiring.",
+   "\"Ko'proq\"dan \"yaxshiroq\"qa qachon o'tiladi? Bitta va o'nta sotuvchi misolida hisoblab ko'rsating.",
+   "Seth Godin (Permission Marketing) ruxsatsiz murojaat e'tiborni o'g'irlaydi, ruxsat esa aktiv yaratadi deydi. Hormozi uchun sovuq murojaat to'rt teng yo'ldan biri. Qaysi narx, bozor va brend holatida Godin haq? Sovuq murojaatni ruxsatga qanday aylantirasiz?",
+   "Mark Ritson marketologlar tashxis va strategiyadan oldin taktikaga sakrashini tanqid qiladi. \"Avval hajmni oshir\" maslahati qachon noto'g'ri segmentga ko'proq pul sarflashga aylanadi? Hajmni oshirishdan oldin nimani tekshirasiz?",
+   "Oxirgi 2 haftani to'rt yo'l bo'yicha yozib chiqing: har biriga necha soat, necha murojaat yoki post, necha lead. Keyin bitta yo'lni tanlab, 30 kunlik reja tuzing: kunlik hajm, qaysi raqamda \"yaxshiroq\"qa o'tasiz va qaysi belgi yangi kanal ochishga ruxsat beradi. Buni o'z biznesingizga qanday qo'llaysiz?"
+  ],
+  "bolimlar": [
+   {
+    "v": "simulyator",
+    "belgi": "📣",
+    "nom": "Ko'proq yoki yaxshiroq",
+    "izoh": "Hajmni oshirasizmi yoki sifatni?"
+   },
+   {
+    "v": "test",
+    "belgi": "🧠",
+    "nom": "Test: 8 savol",
+    "izoh": "Har javobga izoh bilan"
+   }
+  ]
  }
 ]
